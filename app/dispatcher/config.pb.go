@@ -108,8 +108,8 @@ const file_app_dispatcher_config_proto_rawDesc = "" +
 	"\x1bapp/dispatcher/config.proto\x12\x13xray.app.dispatcher\"\x15\n" +
 	"\rSessionConfigJ\x04\b\x01\x10\x02\"H\n" +
 	"\x06Config\x12>\n" +
-	"\bsettings\x18\x01 \x01(\v2\".xray.app.dispatcher.SessionConfigR\bsettingsB[\n" +
-	"\x17com.xray.app.dispatcherP\x01Z(github.com/arsydoni4326-alt/xray-core/app/dispatcher\xaa\x02\x13Xray.App.Dispatcherb\x06proto3"
+	"\bsettings\x18\x01 \x01(\v2\".xray.app.dispatcher.SessionConfigR\bsettingsBg\n" +
+	"\x17com.xray.app.dispatcherP\x01Z4github.com/arsydoni4326-alt/xray-core/app/dispatcher\xaa\x02\x13Xray.App.Dispatcherb\x06proto3"
 
 var (
 	file_app_dispatcher_config_proto_rawDescOnce sync.Once

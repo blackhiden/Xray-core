@@ -456,8 +456,8 @@ const file_proxy_shadowsocks_2022_config_proto_rawDesc = "" +
 	"\aaddress\x18\x01 \x01(\v2\x1b.xray.common.net.IPOrDomainR\aaddress\x12\x12\n" +
 	"\x04port\x18\x02 \x01(\rR\x04port\x12\x16\n" +
 	"\x06method\x18\x03 \x01(\tR\x06method\x12\x10\n" +
-	"\x03key\x18\x04 \x01(\tR\x03keyBr\n" +
-	"\x1fcom.xray.proxy.shadowsocks_2022P\x01Z0github.com/arsydoni4326-alt/xray-core/proxy/shadowsocks_2022\xaa\x02\x1aXray.Proxy.Shadowsocks2022b\x06proto3"
+	"\x03key\x18\x04 \x01(\tR\x03keyB~\n" +
+	"\x1fcom.xray.proxy.shadowsocks_2022P\x01Z<github.com/arsydoni4326-alt/xray-core/proxy/shadowsocks_2022\xaa\x02\x1aXray.Proxy.Shadowsocks2022b\x06proto3"
 
 var (
 	file_proxy_shadowsocks_2022_config_proto_rawDescOnce sync.Once
