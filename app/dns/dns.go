@@ -9,13 +9,13 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/xtls/xray-core/common"
-	"github.com/xtls/xray-core/common/errors"
-	"github.com/xtls/xray-core/common/geodata"
-	"github.com/xtls/xray-core/common/net"
-	"github.com/xtls/xray-core/common/session"
-	"github.com/xtls/xray-core/common/utils"
-	"github.com/xtls/xray-core/features/dns"
+	"github.com/arsydoni4326-alt/xray-core/common"
+	"github.com/arsydoni4326-alt/xray-core/common/errors"
+	"github.com/arsydoni4326-alt/xray-core/common/geodata"
+	"github.com/arsydoni4326-alt/xray-core/common/net"
+	"github.com/arsydoni4326-alt/xray-core/common/session"
+	"github.com/arsydoni4326-alt/xray-core/common/utils"
+	"github.com/arsydoni4326-alt/xray-core/features/dns"
 )
 
 // DNS is a DNS rely server.

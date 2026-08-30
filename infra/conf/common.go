@@ -7,10 +7,10 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/xtls/xray-core/common/errors"
-	"github.com/xtls/xray-core/common/net"
-	"github.com/xtls/xray-core/common/platform"
-	"github.com/xtls/xray-core/common/protocol"
+	"github.com/arsydoni4326-alt/xray-core/common/errors"
+	"github.com/arsydoni4326-alt/xray-core/common/net"
+	"github.com/arsydoni4326-alt/xray-core/common/platform"
+	"github.com/arsydoni4326-alt/xray-core/common/protocol"
 )
 
 type StringList []string

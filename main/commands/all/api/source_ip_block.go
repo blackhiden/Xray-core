@@ -5,10 +5,10 @@ import (
 	"fmt"
 	"strings"
 
-	routerService "github.com/xtls/xray-core/app/router/command"
-	cserial "github.com/xtls/xray-core/common/serial"
-	"github.com/xtls/xray-core/infra/conf/serial"
-	"github.com/xtls/xray-core/main/commands/base"
+	routerService "github.com/arsydoni4326-alt/xray-core/app/router/command"
+	cserial "github.com/arsydoni4326-alt/xray-core/common/serial"
+	"github.com/arsydoni4326-alt/xray-core/infra/conf/serial"
+	"github.com/arsydoni4326-alt/xray-core/main/commands/base"
 )
 
 var cmdSourceIpBlock = &base.Command{

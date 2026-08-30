@@ -4,9 +4,9 @@ import (
 	"io"
 	"time"
 
-	"github.com/xtls/xray-core/common/errors"
-	"github.com/xtls/xray-core/common/signal"
-	"github.com/xtls/xray-core/features/stats"
+	"github.com/arsydoni4326-alt/xray-core/common/errors"
+	"github.com/arsydoni4326-alt/xray-core/common/signal"
+	"github.com/arsydoni4326-alt/xray-core/features/stats"
 )
 
 type dataHandler func(MultiBuffer)

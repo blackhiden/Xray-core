@@ -6,9 +6,9 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/assert"
-	"github.com/xtls/xray-core/common"
-	"github.com/xtls/xray-core/common/buf"
-	. "github.com/xtls/xray-core/transport/internet/splithttp"
+	"github.com/arsydoni4326-alt/xray-core/common"
+	"github.com/arsydoni4326-alt/xray-core/common/buf"
+	. "github.com/arsydoni4326-alt/xray-core/transport/internet/splithttp"
 )
 
 func Test_GetNormalizedPath(t *testing.T) {

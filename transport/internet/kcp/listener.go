@@ -5,14 +5,14 @@ import (
 	gotls "crypto/tls"
 	"sync"
 
-	"github.com/xtls/xray-core/common"
-	"github.com/xtls/xray-core/common/buf"
-	"github.com/xtls/xray-core/common/errors"
-	"github.com/xtls/xray-core/common/net"
-	"github.com/xtls/xray-core/transport/internet"
-	"github.com/xtls/xray-core/transport/internet/stat"
-	"github.com/xtls/xray-core/transport/internet/tls"
-	"github.com/xtls/xray-core/transport/internet/udp"
+	"github.com/arsydoni4326-alt/xray-core/common"
+	"github.com/arsydoni4326-alt/xray-core/common/buf"
+	"github.com/arsydoni4326-alt/xray-core/common/errors"
+	"github.com/arsydoni4326-alt/xray-core/common/net"
+	"github.com/arsydoni4326-alt/xray-core/transport/internet"
+	"github.com/arsydoni4326-alt/xray-core/transport/internet/stat"
+	"github.com/arsydoni4326-alt/xray-core/transport/internet/tls"
+	"github.com/arsydoni4326-alt/xray-core/transport/internet/udp"
 )
 
 type ConnectionID struct {

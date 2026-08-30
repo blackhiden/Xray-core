@@ -8,8 +8,8 @@ import (
 	"time"
 
 	"github.com/google/go-cmp/cmp"
-	"github.com/xtls/xray-core/common"
-	. "github.com/xtls/xray-core/common/task"
+	"github.com/arsydoni4326-alt/xray-core/common"
+	. "github.com/arsydoni4326-alt/xray-core/common/task"
 )
 
 func TestExecuteParallel(t *testing.T) {

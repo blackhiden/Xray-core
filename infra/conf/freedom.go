@@ -7,12 +7,12 @@ import (
 	"net"
 	"strings"
 
-	"github.com/xtls/xray-core/common/errors"
-	"github.com/xtls/xray-core/common/geodata"
-	xnet "github.com/xtls/xray-core/common/net"
-	"github.com/xtls/xray-core/common/protocol"
-	"github.com/xtls/xray-core/proxy/freedom"
-	"github.com/xtls/xray-core/transport/internet"
+	"github.com/arsydoni4326-alt/xray-core/common/errors"
+	"github.com/arsydoni4326-alt/xray-core/common/geodata"
+	xnet "github.com/arsydoni4326-alt/xray-core/common/net"
+	"github.com/arsydoni4326-alt/xray-core/common/protocol"
+	"github.com/arsydoni4326-alt/xray-core/proxy/freedom"
+	"github.com/arsydoni4326-alt/xray-core/transport/internet"
 	"google.golang.org/protobuf/proto"
 )
 

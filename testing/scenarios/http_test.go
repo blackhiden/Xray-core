@@ -12,16 +12,16 @@ import (
 	"time"
 
 	"github.com/google/go-cmp/cmp"
-	"github.com/xtls/xray-core/app/proxyman"
-	"github.com/xtls/xray-core/common"
-	"github.com/xtls/xray-core/common/buf"
-	"github.com/xtls/xray-core/common/net"
-	"github.com/xtls/xray-core/common/serial"
-	"github.com/xtls/xray-core/core"
-	"github.com/xtls/xray-core/proxy/freedom"
-	v2http "github.com/xtls/xray-core/proxy/http"
-	v2httptest "github.com/xtls/xray-core/testing/servers/http"
-	"github.com/xtls/xray-core/testing/servers/tcp"
+	"github.com/arsydoni4326-alt/xray-core/app/proxyman"
+	"github.com/arsydoni4326-alt/xray-core/common"
+	"github.com/arsydoni4326-alt/xray-core/common/buf"
+	"github.com/arsydoni4326-alt/xray-core/common/net"
+	"github.com/arsydoni4326-alt/xray-core/common/serial"
+	"github.com/arsydoni4326-alt/xray-core/core"
+	"github.com/arsydoni4326-alt/xray-core/proxy/freedom"
+	v2http "github.com/arsydoni4326-alt/xray-core/proxy/http"
+	v2httptest "github.com/arsydoni4326-alt/xray-core/testing/servers/http"
+	"github.com/arsydoni4326-alt/xray-core/testing/servers/tcp"
 )
 
 func TestHttpConformance(t *testing.T) {

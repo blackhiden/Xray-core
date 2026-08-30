@@ -1,4 +1,4 @@
-module github.com/xtls/xray-core
+module github.com/arsydoni4326-alt/xray-core
 
 go 1.26
 

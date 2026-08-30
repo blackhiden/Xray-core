@@ -3,7 +3,7 @@ package kcp
 import (
 	"sync"
 
-	"github.com/xtls/xray-core/common/buf"
+	"github.com/arsydoni4326-alt/xray-core/common/buf"
 )
 
 type ReceivingWindow struct {

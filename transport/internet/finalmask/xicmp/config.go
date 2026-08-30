@@ -3,9 +3,9 @@ package xicmp
 import (
 	"net"
 
-	"github.com/xtls/xray-core/common/errors"
-	"github.com/xtls/xray-core/transport/internet"
-	"github.com/xtls/xray-core/transport/internet/hysteria/udphop"
+	"github.com/arsydoni4326-alt/xray-core/common/errors"
+	"github.com/arsydoni4326-alt/xray-core/transport/internet"
+	"github.com/arsydoni4326-alt/xray-core/transport/internet/hysteria/udphop"
 )
 
 func (c *Config) UDP() {

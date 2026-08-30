@@ -1,8 +1,8 @@
 package api
 
 import (
-	routerService "github.com/xtls/xray-core/app/router/command"
-	"github.com/xtls/xray-core/main/commands/base"
+	routerService "github.com/arsydoni4326-alt/xray-core/app/router/command"
+	"github.com/arsydoni4326-alt/xray-core/main/commands/base"
 )
 
 var cmdListRules = &base.Command{

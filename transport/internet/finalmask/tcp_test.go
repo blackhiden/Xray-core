@@ -8,8 +8,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/xtls/xray-core/transport/internet/finalmask"
-	"github.com/xtls/xray-core/transport/internet/finalmask/header/custom"
+	"github.com/arsydoni4326-alt/xray-core/transport/internet/finalmask"
+	"github.com/arsydoni4326-alt/xray-core/transport/internet/finalmask/header/custom"
 )
 
 func mustSendRecvTcp(

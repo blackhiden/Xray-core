@@ -3,9 +3,9 @@ package pipe
 import (
 	"context"
 
-	"github.com/xtls/xray-core/common/signal"
-	"github.com/xtls/xray-core/common/signal/done"
-	"github.com/xtls/xray-core/features/policy"
+	"github.com/arsydoni4326-alt/xray-core/common/signal"
+	"github.com/arsydoni4326-alt/xray-core/common/signal/done"
+	"github.com/arsydoni4326-alt/xray-core/features/policy"
 )
 
 // Option for creating new Pipes.

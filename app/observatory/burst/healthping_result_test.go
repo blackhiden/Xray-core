@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/xtls/xray-core/app/observatory/burst"
+	"github.com/arsydoni4326-alt/xray-core/app/observatory/burst"
 )
 
 func TestHealthPingResults(t *testing.T) {

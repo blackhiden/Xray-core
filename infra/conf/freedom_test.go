@@ -3,12 +3,12 @@ package conf_test
 import (
 	"testing"
 
-	"github.com/xtls/xray-core/common/geodata"
-	"github.com/xtls/xray-core/common/net"
-	"github.com/xtls/xray-core/common/protocol"
-	. "github.com/xtls/xray-core/infra/conf"
-	"github.com/xtls/xray-core/proxy/freedom"
-	"github.com/xtls/xray-core/transport/internet"
+	"github.com/arsydoni4326-alt/xray-core/common/geodata"
+	"github.com/arsydoni4326-alt/xray-core/common/net"
+	"github.com/arsydoni4326-alt/xray-core/common/protocol"
+	. "github.com/arsydoni4326-alt/xray-core/infra/conf"
+	"github.com/arsydoni4326-alt/xray-core/proxy/freedom"
+	"github.com/arsydoni4326-alt/xray-core/transport/internet"
 )
 
 func TestFreedomConfig(t *testing.T) {

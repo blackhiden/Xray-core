@@ -8,12 +8,12 @@ import (
 	"strings"
 	"syscall"
 
-	"github.com/xtls/xray-core/common/errors"
-	"github.com/xtls/xray-core/common/net"
-	"github.com/xtls/xray-core/common/protocol"
-	"github.com/xtls/xray-core/common/serial"
-	"github.com/xtls/xray-core/common/task"
-	"github.com/xtls/xray-core/proxy/trojan"
+	"github.com/arsydoni4326-alt/xray-core/common/errors"
+	"github.com/arsydoni4326-alt/xray-core/common/net"
+	"github.com/arsydoni4326-alt/xray-core/common/protocol"
+	"github.com/arsydoni4326-alt/xray-core/common/serial"
+	"github.com/arsydoni4326-alt/xray-core/common/task"
+	"github.com/arsydoni4326-alt/xray-core/proxy/trojan"
 	"google.golang.org/protobuf/proto"
 )
 

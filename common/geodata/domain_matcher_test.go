@@ -6,8 +6,8 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/xtls/xray-core/common/geodata/strmatcher"
-	"github.com/xtls/xray-core/common/utils"
+	"github.com/arsydoni4326-alt/xray-core/common/geodata/strmatcher"
+	"github.com/arsydoni4326-alt/xray-core/common/utils"
 )
 
 func TestCompactDomainMatcher_PreservesCustomRuleIndices(t *testing.T) {

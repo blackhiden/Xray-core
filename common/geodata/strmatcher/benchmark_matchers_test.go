@@ -4,8 +4,8 @@ import (
 	"strconv"
 	"testing"
 
-	"github.com/xtls/xray-core/common"
-	. "github.com/xtls/xray-core/common/geodata/strmatcher"
+	"github.com/arsydoni4326-alt/xray-core/common"
+	. "github.com/arsydoni4326-alt/xray-core/common/geodata/strmatcher"
 )
 
 func BenchmarkFullMatcher(b *testing.B) {

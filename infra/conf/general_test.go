@@ -4,8 +4,8 @@ import (
 	"encoding/json"
 	"testing"
 
-	"github.com/xtls/xray-core/common"
-	. "github.com/xtls/xray-core/infra/conf"
+	"github.com/arsydoni4326-alt/xray-core/common"
+	. "github.com/arsydoni4326-alt/xray-core/infra/conf"
 	"google.golang.org/protobuf/proto"
 )
 

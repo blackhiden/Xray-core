@@ -1,8 +1,8 @@
 package conf
 
 import (
-	"github.com/xtls/xray-core/app/metrics"
-	"github.com/xtls/xray-core/common/errors"
+	"github.com/arsydoni4326-alt/xray-core/app/metrics"
+	"github.com/arsydoni4326-alt/xray-core/common/errors"
 )
 
 type MetricsConfig struct {

@@ -6,10 +6,10 @@ import (
 	"testing"
 
 	"github.com/golang/mock/gomock"
-	"github.com/xtls/xray-core/app/log"
-	"github.com/xtls/xray-core/common"
-	clog "github.com/xtls/xray-core/common/log"
-	"github.com/xtls/xray-core/testing/mocks"
+	"github.com/arsydoni4326-alt/xray-core/app/log"
+	"github.com/arsydoni4326-alt/xray-core/common"
+	clog "github.com/arsydoni4326-alt/xray-core/common/log"
+	"github.com/arsydoni4326-alt/xray-core/testing/mocks"
 )
 
 func TestCustomLogHandler(t *testing.T) {

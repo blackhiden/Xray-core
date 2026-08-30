@@ -1,7 +1,7 @@
 package conf
 
 import (
-	"github.com/xtls/xray-core/app/policy"
+	"github.com/arsydoni4326-alt/xray-core/app/policy"
 )
 
 type Policy struct {

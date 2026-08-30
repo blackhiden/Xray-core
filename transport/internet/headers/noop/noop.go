@@ -4,7 +4,7 @@ import (
 	"context"
 	"net"
 
-	"github.com/xtls/xray-core/common"
+	"github.com/arsydoni4326-alt/xray-core/common"
 )
 
 type NoOpHeader struct{}

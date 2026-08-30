@@ -11,13 +11,13 @@ import (
 	"time"
 
 	utls "github.com/refraction-networking/utls"
-	"github.com/xtls/xray-core/common/errors"
-	"github.com/xtls/xray-core/common/net"
-	"github.com/xtls/xray-core/common/platform/filesystem"
-	"github.com/xtls/xray-core/common/task"
-	"github.com/xtls/xray-core/common/utils"
-	"github.com/xtls/xray-core/features/routing"
-	"github.com/xtls/xray-core/transport/internet/tagged"
+	"github.com/arsydoni4326-alt/xray-core/common/errors"
+	"github.com/arsydoni4326-alt/xray-core/common/net"
+	"github.com/arsydoni4326-alt/xray-core/common/platform/filesystem"
+	"github.com/arsydoni4326-alt/xray-core/common/task"
+	"github.com/arsydoni4326-alt/xray-core/common/utils"
+	"github.com/arsydoni4326-alt/xray-core/features/routing"
+	"github.com/arsydoni4326-alt/xray-core/transport/internet/tagged"
 	"golang.org/x/net/http2"
 )
 

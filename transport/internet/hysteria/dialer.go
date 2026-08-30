@@ -14,17 +14,17 @@ import (
 
 	"github.com/apernet/quic-go"
 	"github.com/apernet/quic-go/http3"
-	"github.com/xtls/xray-core/common"
-	"github.com/xtls/xray-core/common/errors"
-	"github.com/xtls/xray-core/common/net"
-	"github.com/xtls/xray-core/common/net/cnc"
-	"github.com/xtls/xray-core/transport/internet"
-	"github.com/xtls/xray-core/transport/internet/finalmask"
-	"github.com/xtls/xray-core/transport/internet/hysteria/congestion"
-	"github.com/xtls/xray-core/transport/internet/hysteria/congestion/bbr"
-	"github.com/xtls/xray-core/transport/internet/hysteria/udphop"
-	"github.com/xtls/xray-core/transport/internet/stat"
-	"github.com/xtls/xray-core/transport/internet/tls"
+	"github.com/arsydoni4326-alt/xray-core/common"
+	"github.com/arsydoni4326-alt/xray-core/common/errors"
+	"github.com/arsydoni4326-alt/xray-core/common/net"
+	"github.com/arsydoni4326-alt/xray-core/common/net/cnc"
+	"github.com/arsydoni4326-alt/xray-core/transport/internet"
+	"github.com/arsydoni4326-alt/xray-core/transport/internet/finalmask"
+	"github.com/arsydoni4326-alt/xray-core/transport/internet/hysteria/congestion"
+	"github.com/arsydoni4326-alt/xray-core/transport/internet/hysteria/congestion/bbr"
+	"github.com/arsydoni4326-alt/xray-core/transport/internet/hysteria/udphop"
+	"github.com/arsydoni4326-alt/xray-core/transport/internet/stat"
+	"github.com/arsydoni4326-alt/xray-core/transport/internet/tls"
 )
 
 type client struct {

@@ -3,13 +3,13 @@ package conf_test
 import (
 	"testing"
 
-	"github.com/xtls/xray-core/common/net"
-	"github.com/xtls/xray-core/common/protocol"
-	"github.com/xtls/xray-core/common/serial"
-	. "github.com/xtls/xray-core/infra/conf"
-	"github.com/xtls/xray-core/proxy/vless"
-	"github.com/xtls/xray-core/proxy/vless/inbound"
-	"github.com/xtls/xray-core/proxy/vless/outbound"
+	"github.com/arsydoni4326-alt/xray-core/common/net"
+	"github.com/arsydoni4326-alt/xray-core/common/protocol"
+	"github.com/arsydoni4326-alt/xray-core/common/serial"
+	. "github.com/arsydoni4326-alt/xray-core/infra/conf"
+	"github.com/arsydoni4326-alt/xray-core/proxy/vless"
+	"github.com/arsydoni4326-alt/xray-core/proxy/vless/inbound"
+	"github.com/arsydoni4326-alt/xray-core/proxy/vless/outbound"
 )
 
 func TestVLessOutbound(t *testing.T) {

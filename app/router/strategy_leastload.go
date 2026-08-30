@@ -7,12 +7,12 @@ import (
 	"sort"
 	"time"
 
-	"github.com/xtls/xray-core/app/observatory"
-	"github.com/xtls/xray-core/common"
-	"github.com/xtls/xray-core/common/dice"
-	"github.com/xtls/xray-core/common/errors"
-	"github.com/xtls/xray-core/core"
-	"github.com/xtls/xray-core/features/extension"
+	"github.com/arsydoni4326-alt/xray-core/app/observatory"
+	"github.com/arsydoni4326-alt/xray-core/common"
+	"github.com/arsydoni4326-alt/xray-core/common/dice"
+	"github.com/arsydoni4326-alt/xray-core/common/errors"
+	"github.com/arsydoni4326-alt/xray-core/core"
+	"github.com/arsydoni4326-alt/xray-core/features/extension"
 )
 
 // LeastLoadStrategy represents a least load balancing strategy

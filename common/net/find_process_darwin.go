@@ -13,7 +13,7 @@ import (
 
 	"golang.org/x/sys/unix"
 
-	"github.com/xtls/xray-core/common/errors"
+	"github.com/arsydoni4326-alt/xray-core/common/errors"
 )
 
 const (

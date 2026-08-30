@@ -14,7 +14,7 @@ import (
 	"runtime"
 	"runtime/debug"
 
-	"github.com/xtls/xray-core/common/serial"
+	"github.com/arsydoni4326-alt/xray-core/common/serial"
 )
 
 var (

@@ -4,8 +4,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/xtls/xray-core/common"
-	. "github.com/xtls/xray-core/common/task"
+	"github.com/arsydoni4326-alt/xray-core/common"
+	. "github.com/arsydoni4326-alt/xray-core/common/task"
 )
 
 func TestPeriodicTaskStop(t *testing.T) {

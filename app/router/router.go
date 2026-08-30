@@ -6,14 +6,14 @@ import (
 	"sync"
 	"sync/atomic"
 
-	"github.com/xtls/xray-core/common"
-	"github.com/xtls/xray-core/common/errors"
-	"github.com/xtls/xray-core/common/serial"
-	"github.com/xtls/xray-core/core"
-	"github.com/xtls/xray-core/features/dns"
-	"github.com/xtls/xray-core/features/outbound"
-	"github.com/xtls/xray-core/features/routing"
-	routing_dns "github.com/xtls/xray-core/features/routing/dns"
+	"github.com/arsydoni4326-alt/xray-core/common"
+	"github.com/arsydoni4326-alt/xray-core/common/errors"
+	"github.com/arsydoni4326-alt/xray-core/common/serial"
+	"github.com/arsydoni4326-alt/xray-core/core"
+	"github.com/arsydoni4326-alt/xray-core/features/dns"
+	"github.com/arsydoni4326-alt/xray-core/features/outbound"
+	"github.com/arsydoni4326-alt/xray-core/features/routing"
+	routing_dns "github.com/arsydoni4326-alt/xray-core/features/routing/dns"
 )
 
 // Router is an implementation of routing.Router.

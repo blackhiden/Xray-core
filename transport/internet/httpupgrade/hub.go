@@ -9,13 +9,13 @@ import (
 	"strings"
 	"time"
 
-	"github.com/xtls/xray-core/common"
-	"github.com/xtls/xray-core/common/errors"
-	"github.com/xtls/xray-core/common/net"
-	http_proto "github.com/xtls/xray-core/common/protocol/http"
-	"github.com/xtls/xray-core/transport/internet"
-	"github.com/xtls/xray-core/transport/internet/stat"
-	v2tls "github.com/xtls/xray-core/transport/internet/tls"
+	"github.com/arsydoni4326-alt/xray-core/common"
+	"github.com/arsydoni4326-alt/xray-core/common/errors"
+	"github.com/arsydoni4326-alt/xray-core/common/net"
+	http_proto "github.com/arsydoni4326-alt/xray-core/common/protocol/http"
+	"github.com/arsydoni4326-alt/xray-core/transport/internet"
+	"github.com/arsydoni4326-alt/xray-core/transport/internet/stat"
+	v2tls "github.com/arsydoni4326-alt/xray-core/transport/internet/tls"
 )
 
 type server struct {

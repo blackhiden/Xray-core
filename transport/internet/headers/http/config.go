@@ -3,7 +3,7 @@ package http
 import (
 	"strings"
 
-	"github.com/xtls/xray-core/common/dice"
+	"github.com/arsydoni4326-alt/xray-core/common/dice"
 )
 
 func pickString(arr []string) string {

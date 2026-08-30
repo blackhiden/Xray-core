@@ -7,7 +7,7 @@
 package wireguard
 
 import (
-	protocol "github.com/xtls/xray-core/common/protocol"
+	protocol "github.com/arsydoni4326-alt/xray-core/common/protocol"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -305,7 +305,7 @@ const file_proxy_wireguard_config_proto_rawDesc = "" +
 	"FORCE_IP46\x10\x03\x12\x0e\n" +
 	"\n" +
 	"FORCE_IP64\x10\x04B^\n" +
-	"\x18com.xray.proxy.wireguardP\x01Z)github.com/xtls/xray-core/proxy/wireguard\xaa\x02\x14Xray.Proxy.WireGuardb\x06proto3"
+	"\x18com.xray.proxy.wireguardP\x01Z)github.com/arsydoni4326-alt/xray-core/proxy/wireguard\xaa\x02\x14Xray.Proxy.WireGuardb\x06proto3"
 
 var (
 	file_proxy_wireguard_config_proto_rawDescOnce sync.Once

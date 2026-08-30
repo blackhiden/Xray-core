@@ -6,9 +6,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/xtls/xray-core/common"
-	"github.com/xtls/xray-core/common/protocol/tls/cert"
-	. "github.com/xtls/xray-core/transport/internet/tls"
+	"github.com/arsydoni4326-alt/xray-core/common"
+	"github.com/arsydoni4326-alt/xray-core/common/protocol/tls/cert"
+	. "github.com/arsydoni4326-alt/xray-core/transport/internet/tls"
 )
 
 func TestCertificateIssuing(t *testing.T) {

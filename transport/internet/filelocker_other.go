@@ -7,7 +7,7 @@ import (
 	"context"
 	"os"
 
-	"github.com/xtls/xray-core/common/errors"
+	"github.com/arsydoni4326-alt/xray-core/common/errors"
 	"golang.org/x/sys/unix"
 )
 

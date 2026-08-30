@@ -4,9 +4,9 @@ import (
 	"net/url"
 
 	"github.com/robfig/cron/v3"
-	"github.com/xtls/xray-core/app/geodata"
-	"github.com/xtls/xray-core/common/errors"
-	"github.com/xtls/xray-core/common/platform/filesystem"
+	"github.com/arsydoni4326-alt/xray-core/app/geodata"
+	"github.com/arsydoni4326-alt/xray-core/common/errors"
+	"github.com/arsydoni4326-alt/xray-core/common/platform/filesystem"
 	"google.golang.org/protobuf/proto"
 )
 

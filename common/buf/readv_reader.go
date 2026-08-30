@@ -8,8 +8,8 @@ import (
 	"sync/atomic"
 	"syscall"
 
-	"github.com/xtls/xray-core/common/platform"
-	"github.com/xtls/xray-core/features/stats"
+	"github.com/arsydoni4326-alt/xray-core/common/platform"
+	"github.com/arsydoni4326-alt/xray-core/features/stats"
 )
 
 type allocStrategy struct {

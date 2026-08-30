@@ -3,8 +3,8 @@ package reverse_test
 import (
 	"testing"
 
-	"github.com/xtls/xray-core/app/reverse"
-	"github.com/xtls/xray-core/common"
+	"github.com/arsydoni4326-alt/xray-core/app/reverse"
+	"github.com/arsydoni4326-alt/xray-core/common"
 )
 
 func TestStaticPickerEmpty(t *testing.T) {

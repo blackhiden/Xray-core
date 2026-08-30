@@ -6,14 +6,14 @@ import (
 	"testing"
 	"time"
 
-	"github.com/xtls/xray-core/common"
-	"github.com/xtls/xray-core/common/net"
-	"github.com/xtls/xray-core/common/protocol/tls/cert"
-	"github.com/xtls/xray-core/testing/servers/tcp"
-	"github.com/xtls/xray-core/transport/internet"
-	. "github.com/xtls/xray-core/transport/internet/httpupgrade"
-	"github.com/xtls/xray-core/transport/internet/stat"
-	"github.com/xtls/xray-core/transport/internet/tls"
+	"github.com/arsydoni4326-alt/xray-core/common"
+	"github.com/arsydoni4326-alt/xray-core/common/net"
+	"github.com/arsydoni4326-alt/xray-core/common/protocol/tls/cert"
+	"github.com/arsydoni4326-alt/xray-core/testing/servers/tcp"
+	"github.com/arsydoni4326-alt/xray-core/transport/internet"
+	. "github.com/arsydoni4326-alt/xray-core/transport/internet/httpupgrade"
+	"github.com/arsydoni4326-alt/xray-core/transport/internet/stat"
+	"github.com/arsydoni4326-alt/xray-core/transport/internet/tls"
 )
 
 func Test_listenHTTPUpgradeAndDial(t *testing.T) {

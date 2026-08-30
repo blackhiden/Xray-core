@@ -4,7 +4,7 @@ import (
 	"encoding/binary"
 	"errors"
 
-	"github.com/xtls/xray-core/common/dice"
+	"github.com/arsydoni4326-alt/xray-core/common/dice"
 )
 
 type dns struct {

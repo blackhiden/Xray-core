@@ -1,7 +1,7 @@
 package conf
 
 import (
-	"github.com/xtls/xray-core/app/reverse"
+	"github.com/arsydoni4326-alt/xray-core/app/reverse"
 	"google.golang.org/protobuf/proto"
 )
 

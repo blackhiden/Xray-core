@@ -6,7 +6,7 @@ import (
 	"net"
 	"sync"
 
-	"github.com/xtls/xray-core/transport/internet/finalmask"
+	"github.com/arsydoni4326-alt/xray-core/transport/internet/finalmask"
 )
 
 const ioBufferSize = 32 * 1024

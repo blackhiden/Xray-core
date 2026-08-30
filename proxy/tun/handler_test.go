@@ -8,10 +8,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/xtls/xray-core/common/buf"
-	xnet "github.com/xtls/xray-core/common/net"
-	"github.com/xtls/xray-core/features/routing"
-	"github.com/xtls/xray-core/transport"
+	"github.com/arsydoni4326-alt/xray-core/common/buf"
+	xnet "github.com/arsydoni4326-alt/xray-core/common/net"
+	"github.com/arsydoni4326-alt/xray-core/features/routing"
+	"github.com/arsydoni4326-alt/xray-core/transport"
 )
 
 type testCounter struct {
