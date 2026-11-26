@@ -10,7 +10,7 @@ import (
 	"net"
 	"reflect"
 
-	"github.com/xtls/xray-core/common/utils"
+	"github.com/blackhiden/xray-core/common/utils"
 )
 
 const (

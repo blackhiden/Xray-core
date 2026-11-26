@@ -4,12 +4,12 @@ import (
 	"context"
 	"strings"
 
-	"github.com/xtls/xray-core/common"
-	"github.com/xtls/xray-core/common/errors"
-	"github.com/xtls/xray-core/common/net"
-	"github.com/xtls/xray-core/common/session"
-	"github.com/xtls/xray-core/core"
-	"github.com/xtls/xray-core/features/dns"
+	"github.com/blackhiden/xray-core/common"
+	"github.com/blackhiden/xray-core/common/errors"
+	"github.com/blackhiden/xray-core/common/net"
+	"github.com/blackhiden/xray-core/common/session"
+	"github.com/blackhiden/xray-core/core"
+	"github.com/blackhiden/xray-core/features/dns"
 )
 
 // newFakeDNSSniffer Creates a Fake DNS metadata sniffer

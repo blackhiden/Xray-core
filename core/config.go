@@ -5,11 +5,11 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/xtls/xray-core/common"
-	"github.com/xtls/xray-core/common/buf"
-	"github.com/xtls/xray-core/common/cmdarg"
-	"github.com/xtls/xray-core/common/errors"
-	"github.com/xtls/xray-core/main/confloader"
+	"github.com/blackhiden/xray-core/common"
+	"github.com/blackhiden/xray-core/common/buf"
+	"github.com/blackhiden/xray-core/common/cmdarg"
+	"github.com/blackhiden/xray-core/common/errors"
+	"github.com/blackhiden/xray-core/main/confloader"
 	"google.golang.org/protobuf/proto"
 )
 

@@ -7,10 +7,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/xtls/xray-core/common"
-	"github.com/xtls/xray-core/testing/servers/tcp"
-	"github.com/xtls/xray-core/transport/internet"
-	. "github.com/xtls/xray-core/transport/internet/tcp"
+	"github.com/blackhiden/xray-core/common"
+	"github.com/blackhiden/xray-core/testing/servers/tcp"
+	"github.com/blackhiden/xray-core/transport/internet"
+	. "github.com/blackhiden/xray-core/transport/internet/tcp"
 )
 
 func TestGetOriginalDestination(t *testing.T) {

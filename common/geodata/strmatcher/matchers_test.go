@@ -5,8 +5,8 @@ import (
 	"testing"
 	"unsafe"
 
-	"github.com/xtls/xray-core/common"
-	. "github.com/xtls/xray-core/common/geodata/strmatcher"
+	"github.com/blackhiden/xray-core/common"
+	. "github.com/blackhiden/xray-core/common/geodata/strmatcher"
 )
 
 func TestMatcher(t *testing.T) {

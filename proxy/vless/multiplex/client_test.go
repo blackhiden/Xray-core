@@ -5,14 +5,14 @@ import (
 	"testing"
 	"time"
 
-	"github.com/xtls/xray-core/common"
-	"github.com/xtls/xray-core/common/buf"
-	"github.com/xtls/xray-core/common/errors"
-	"github.com/xtls/xray-core/common/net"
-	"github.com/xtls/xray-core/common/session"
-	"github.com/xtls/xray-core/proxy/vless"
-	"github.com/xtls/xray-core/transport"
-	"github.com/xtls/xray-core/transport/pipe"
+	"github.com/blackhiden/xray-core/common"
+	"github.com/blackhiden/xray-core/common/buf"
+	"github.com/blackhiden/xray-core/common/errors"
+	"github.com/blackhiden/xray-core/common/net"
+	"github.com/blackhiden/xray-core/common/session"
+	"github.com/blackhiden/xray-core/proxy/vless"
+	"github.com/blackhiden/xray-core/transport"
+	"github.com/blackhiden/xray-core/transport/pipe"
 )
 
 func TestClientUDP443Policy(t *testing.T) {

@@ -1,4 +1,4 @@
-package platform // import "github.com/xtls/xray-core/common/platform"
+package platform // import "github.com/blackhiden/xray-core/common/platform"
 
 import (
 	"os"

@@ -3,10 +3,10 @@ package conf
 import (
 	"strings"
 
-	"github.com/xtls/xray-core/common/errors"
-	"github.com/xtls/xray-core/common/geodata"
-	"github.com/xtls/xray-core/common/net"
-	"github.com/xtls/xray-core/proxy/dns"
+	"github.com/blackhiden/xray-core/common/errors"
+	"github.com/blackhiden/xray-core/common/geodata"
+	"github.com/blackhiden/xray-core/common/net"
+	"github.com/blackhiden/xray-core/proxy/dns"
 	"google.golang.org/protobuf/proto"
 )
 

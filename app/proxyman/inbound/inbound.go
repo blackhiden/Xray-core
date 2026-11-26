@@ -4,13 +4,13 @@ import (
 	"context"
 	"sync"
 
-	"github.com/xtls/xray-core/app/proxyman"
-	"github.com/xtls/xray-core/common"
-	"github.com/xtls/xray-core/common/errors"
-	"github.com/xtls/xray-core/common/serial"
-	"github.com/xtls/xray-core/common/session"
-	"github.com/xtls/xray-core/core"
-	"github.com/xtls/xray-core/features/inbound"
+	"github.com/blackhiden/xray-core/app/proxyman"
+	"github.com/blackhiden/xray-core/common"
+	"github.com/blackhiden/xray-core/common/errors"
+	"github.com/blackhiden/xray-core/common/serial"
+	"github.com/blackhiden/xray-core/common/session"
+	"github.com/blackhiden/xray-core/core"
+	"github.com/blackhiden/xray-core/features/inbound"
 )
 
 // Manager manages all inbound handlers.

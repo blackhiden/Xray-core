@@ -7,8 +7,8 @@ import (
 	"io"
 
 	"github.com/apernet/quic-go/quicvarint"
-	"github.com/xtls/xray-core/common/errors"
-	"github.com/xtls/xray-core/transport/internet/hysteria"
+	"github.com/blackhiden/xray-core/common/errors"
+	"github.com/blackhiden/xray-core/transport/internet/hysteria"
 )
 
 const (

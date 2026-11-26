@@ -7,7 +7,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/xtls/xray-core/common/net"
+	"github.com/blackhiden/xray-core/common/net"
 )
 
 var placeholderAddr = &net.TCPAddr{IP: net.IP{127, 0, 0, 1}, Port: 0}

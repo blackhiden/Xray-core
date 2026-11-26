@@ -9,9 +9,9 @@ import (
 	"io"
 	"os"
 
-	"github.com/xtls/xray-core/common"
-	"github.com/xtls/xray-core/main/commands/base"
-	"github.com/xtls/xray-core/transport/internet/tls"
+	"github.com/blackhiden/xray-core/common"
+	"github.com/blackhiden/xray-core/main/commands/base"
+	"github.com/blackhiden/xray-core/transport/internet/tls"
 	"golang.org/x/crypto/cryptobyte"
 )
 

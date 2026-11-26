@@ -4,10 +4,10 @@ import (
 	"encoding/json"
 	"strings"
 
-	"github.com/xtls/xray-core/app/router"
-	"github.com/xtls/xray-core/common/errors"
-	"github.com/xtls/xray-core/common/geodata"
-	"github.com/xtls/xray-core/common/serial"
+	"github.com/blackhiden/xray-core/app/router"
+	"github.com/blackhiden/xray-core/common/errors"
+	"github.com/blackhiden/xray-core/common/geodata"
+	"github.com/blackhiden/xray-core/common/serial"
 
 	"google.golang.org/protobuf/proto"
 )

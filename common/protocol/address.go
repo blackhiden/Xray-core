@@ -3,11 +3,11 @@ package protocol
 import (
 	"io"
 
-	"github.com/xtls/xray-core/common"
-	"github.com/xtls/xray-core/common/buf"
-	"github.com/xtls/xray-core/common/errors"
-	"github.com/xtls/xray-core/common/net"
-	"github.com/xtls/xray-core/common/serial"
+	"github.com/blackhiden/xray-core/common"
+	"github.com/blackhiden/xray-core/common/buf"
+	"github.com/blackhiden/xray-core/common/errors"
+	"github.com/blackhiden/xray-core/common/net"
+	"github.com/blackhiden/xray-core/common/serial"
 )
 
 type AddressOption func(*option)

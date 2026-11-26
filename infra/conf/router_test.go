@@ -7,11 +7,11 @@ import (
 	"time"
 	_ "unsafe"
 
-	"github.com/xtls/xray-core/app/router"
-	"github.com/xtls/xray-core/common/geodata"
-	"github.com/xtls/xray-core/common/net"
-	"github.com/xtls/xray-core/common/serial"
-	. "github.com/xtls/xray-core/infra/conf"
+	"github.com/blackhiden/xray-core/app/router"
+	"github.com/blackhiden/xray-core/common/geodata"
+	"github.com/blackhiden/xray-core/common/net"
+	"github.com/blackhiden/xray-core/common/serial"
+	. "github.com/blackhiden/xray-core/infra/conf"
 
 	"google.golang.org/protobuf/proto"
 )

@@ -3,13 +3,13 @@ package conf_test
 import (
 	"testing"
 
-	"github.com/xtls/xray-core/common/geodata"
-	"github.com/xtls/xray-core/common/log"
-	"github.com/xtls/xray-core/common/net"
-	"github.com/xtls/xray-core/common/protocol"
-	. "github.com/xtls/xray-core/infra/conf"
-	"github.com/xtls/xray-core/proxy/freedom"
-	"github.com/xtls/xray-core/transport/internet"
+	"github.com/blackhiden/xray-core/common/geodata"
+	"github.com/blackhiden/xray-core/common/log"
+	"github.com/blackhiden/xray-core/common/net"
+	"github.com/blackhiden/xray-core/common/protocol"
+	. "github.com/blackhiden/xray-core/infra/conf"
+	"github.com/blackhiden/xray-core/proxy/freedom"
+	"github.com/blackhiden/xray-core/transport/internet"
 )
 
 func TestFreedomConfig(t *testing.T) {

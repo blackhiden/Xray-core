@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/xtls/xray-core/common/net"
+	"github.com/blackhiden/xray-core/common/net"
 	lua "github.com/yuin/gopher-lua"
 )
 

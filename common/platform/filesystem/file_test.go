@@ -6,9 +6,9 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/xtls/xray-core/common"
-	"github.com/xtls/xray-core/common/platform"
-	. "github.com/xtls/xray-core/common/platform/filesystem"
+	"github.com/blackhiden/xray-core/common"
+	"github.com/blackhiden/xray-core/common/platform"
+	. "github.com/blackhiden/xray-core/common/platform/filesystem"
 )
 
 func TestResolveAssetRejectsInvalidPath(t *testing.T) {

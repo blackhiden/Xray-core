@@ -5,9 +5,9 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/xtls/xray-core/common/errors"
-	"github.com/xtls/xray-core/features/outbound"
-	"github.com/xtls/xray-core/features/routing"
+	"github.com/blackhiden/xray-core/common/errors"
+	"github.com/blackhiden/xray-core/features/outbound"
+	"github.com/blackhiden/xray-core/features/routing"
 )
 
 type Rule struct {

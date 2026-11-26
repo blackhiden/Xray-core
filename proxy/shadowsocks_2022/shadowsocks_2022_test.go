@@ -12,15 +12,15 @@ import (
 	"testing"
 	"time"
 
+	"github.com/blackhiden/xray-core/common"
+	"github.com/blackhiden/xray-core/common/buf"
+	"github.com/blackhiden/xray-core/common/net"
+	"github.com/blackhiden/xray-core/common/protocol"
+	"github.com/blackhiden/xray-core/common/serial"
+	"github.com/blackhiden/xray-core/common/session"
+	"github.com/blackhiden/xray-core/core"
+	. "github.com/blackhiden/xray-core/proxy/shadowsocks_2022"
 	"github.com/google/go-cmp/cmp"
-	"github.com/xtls/xray-core/common"
-	"github.com/xtls/xray-core/common/buf"
-	"github.com/xtls/xray-core/common/net"
-	"github.com/xtls/xray-core/common/protocol"
-	"github.com/xtls/xray-core/common/serial"
-	"github.com/xtls/xray-core/common/session"
-	"github.com/xtls/xray-core/core"
-	. "github.com/xtls/xray-core/proxy/shadowsocks_2022"
 )
 
 func newTestContext() context.Context {

@@ -7,8 +7,8 @@ import (
 
 	"google.golang.org/protobuf/proto"
 
-	"github.com/xtls/xray-core/common"
-	"github.com/xtls/xray-core/common/protocol"
+	"github.com/blackhiden/xray-core/common"
+	"github.com/blackhiden/xray-core/common/protocol"
 )
 
 // MemoryAccount is an account type converted from Account.

@@ -7,8 +7,8 @@
 package outbound
 
 import (
-	protocol "github.com/xtls/xray-core/common/protocol"
-	vless "github.com/xtls/xray-core/proxy/vless"
+	protocol "github.com/blackhiden/xray-core/common/protocol"
+	vless "github.com/blackhiden/xray-core/proxy/vless"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -82,8 +82,8 @@ const file_proxy_vless_outbound_config_proto_rawDesc = "" +
 	"!proxy/vless/outbound/config.proto\x12\x19xray.proxy.vless.outbound\x1a!common/protocol/server_spec.proto\x1a\x19proxy/vless/account.proto\"\x7f\n" +
 	"\x06Config\x12:\n" +
 	"\x05vnext\x18\x01 \x01(\v2$.xray.common.protocol.ServerEndpointR\x05vnext\x129\n" +
-	"\tmultiplex\x18\x02 \x01(\v2\x1b.xray.proxy.vless.MultiplexR\tmultiplexBm\n" +
-	"\x1dcom.xray.proxy.vless.outboundP\x01Z.github.com/xtls/xray-core/proxy/vless/outbound\xaa\x02\x19Xray.Proxy.Vless.Outboundb\x06proto3"
+	"\tmultiplex\x18\x02 \x01(\v2\x1b.xray.proxy.vless.MultiplexR\tmultiplexBs\n" +
+	"\x1dcom.xray.proxy.vless.outboundP\x01Z4github.com/blackhiden/xray-core/proxy/vless/outbound\xaa\x02\x19Xray.Proxy.Vless.Outboundb\x06proto3"
 
 var (
 	file_proxy_vless_outbound_config_proto_rawDescOnce sync.Once

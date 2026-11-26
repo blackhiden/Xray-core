@@ -4,10 +4,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/xtls/xray-core/common/geodata"
-	"github.com/xtls/xray-core/common/net"
-	. "github.com/xtls/xray-core/infra/conf"
-	"github.com/xtls/xray-core/proxy/dns"
+	"github.com/blackhiden/xray-core/common/geodata"
+	"github.com/blackhiden/xray-core/common/net"
+	. "github.com/blackhiden/xray-core/infra/conf"
+	"github.com/blackhiden/xray-core/proxy/dns"
 )
 
 func TestDnsProxyConfig(t *testing.T) {

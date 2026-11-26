@@ -8,10 +8,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/xtls/xray-core/common"
-	"github.com/xtls/xray-core/common/protocol/tls/cert"
-	"github.com/xtls/xray-core/common/task"
-	"github.com/xtls/xray-core/main/commands/base"
+	"github.com/blackhiden/xray-core/common"
+	"github.com/blackhiden/xray-core/common/protocol/tls/cert"
+	"github.com/blackhiden/xray-core/common/task"
+	"github.com/blackhiden/xray-core/main/commands/base"
 )
 
 // cmdCert is the tls cert command

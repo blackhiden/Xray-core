@@ -4,8 +4,8 @@ import (
 	"encoding/binary"
 	"errors"
 
-	"github.com/xtls/xray-core/common"
-	"github.com/xtls/xray-core/common/protocol"
+	"github.com/blackhiden/xray-core/common"
+	"github.com/blackhiden/xray-core/common/protocol"
 )
 
 type SniffHeader struct {

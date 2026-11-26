@@ -6,10 +6,10 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/xtls/xray-core/common/net"
-	"github.com/xtls/xray-core/common/utils"
-	"github.com/xtls/xray-core/features/routing"
-	"github.com/xtls/xray-core/transport/internet/tagged"
+	"github.com/blackhiden/xray-core/common/net"
+	"github.com/blackhiden/xray-core/common/utils"
+	"github.com/blackhiden/xray-core/features/routing"
+	"github.com/blackhiden/xray-core/transport/internet/tagged"
 )
 
 type pingClient struct {

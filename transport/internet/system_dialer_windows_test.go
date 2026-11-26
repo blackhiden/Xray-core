@@ -7,8 +7,8 @@ import (
 	"syscall"
 	"testing"
 
-	"github.com/xtls/xray-core/common/net"
-	"github.com/xtls/xray-core/transport/internet"
+	"github.com/blackhiden/xray-core/common/net"
+	"github.com/blackhiden/xray-core/transport/internet"
 	"golang.org/x/sys/windows"
 )
 

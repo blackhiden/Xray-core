@@ -7,13 +7,13 @@ import (
 	"sync"
 	"time"
 
+	"github.com/blackhiden/xray-core/common"
+	"github.com/blackhiden/xray-core/common/errors"
+	commongeodata "github.com/blackhiden/xray-core/common/geodata"
+	"github.com/blackhiden/xray-core/common/platform/filesystem"
+	"github.com/blackhiden/xray-core/core"
+	"github.com/blackhiden/xray-core/features/routing"
 	"github.com/robfig/cron/v3"
-	"github.com/xtls/xray-core/common"
-	"github.com/xtls/xray-core/common/errors"
-	commongeodata "github.com/xtls/xray-core/common/geodata"
-	"github.com/xtls/xray-core/common/platform/filesystem"
-	"github.com/xtls/xray-core/core"
-	"github.com/xtls/xray-core/features/routing"
 )
 
 type Instance struct {

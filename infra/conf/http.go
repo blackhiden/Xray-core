@@ -3,10 +3,10 @@ package conf
 import (
 	"encoding/json"
 
-	"github.com/xtls/xray-core/common/errors"
-	"github.com/xtls/xray-core/common/protocol"
-	"github.com/xtls/xray-core/common/serial"
-	"github.com/xtls/xray-core/proxy/http"
+	"github.com/blackhiden/xray-core/common/errors"
+	"github.com/blackhiden/xray-core/common/protocol"
+	"github.com/blackhiden/xray-core/common/serial"
+	"github.com/blackhiden/xray-core/proxy/http"
 	"google.golang.org/protobuf/proto"
 )
 

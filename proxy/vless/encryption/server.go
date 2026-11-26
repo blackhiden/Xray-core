@@ -12,8 +12,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/xtls/xray-core/common/crypto"
-	"github.com/xtls/xray-core/common/errors"
+	"github.com/blackhiden/xray-core/common/crypto"
+	"github.com/blackhiden/xray-core/common/errors"
 	"lukechampine.com/blake3"
 )
 

@@ -13,7 +13,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/xtls/xray-core/common/net"
+	"github.com/blackhiden/xray-core/common/net"
 	"golang.org/x/net/dns/dnsmessage"
 	"golang.zx2c4.com/wireguard/tun"
 )

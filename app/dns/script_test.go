@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/xtls/xray-core/common/net"
-	featureDNS "github.com/xtls/xray-core/features/dns"
+	"github.com/blackhiden/xray-core/common/net"
+	featureDNS "github.com/blackhiden/xray-core/features/dns"
 )
 
 type scriptNameServer struct {

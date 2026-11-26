@@ -3,18 +3,18 @@ package shadowsocks_2022
 import (
 	"context"
 
-	"github.com/xtls/xray-core/common"
-	"github.com/xtls/xray-core/common/buf"
-	"github.com/xtls/xray-core/common/errors"
-	"github.com/xtls/xray-core/common/log"
-	"github.com/xtls/xray-core/common/net"
-	"github.com/xtls/xray-core/common/session"
-	"github.com/xtls/xray-core/common/signal"
-	"github.com/xtls/xray-core/features/policy"
-	"github.com/xtls/xray-core/features/routing"
-	"github.com/xtls/xray-core/proxy"
-	"github.com/xtls/xray-core/transport"
-	"github.com/xtls/xray-core/transport/internet/stat"
+	"github.com/blackhiden/xray-core/common"
+	"github.com/blackhiden/xray-core/common/buf"
+	"github.com/blackhiden/xray-core/common/errors"
+	"github.com/blackhiden/xray-core/common/log"
+	"github.com/blackhiden/xray-core/common/net"
+	"github.com/blackhiden/xray-core/common/session"
+	"github.com/blackhiden/xray-core/common/signal"
+	"github.com/blackhiden/xray-core/features/policy"
+	"github.com/blackhiden/xray-core/features/routing"
+	"github.com/blackhiden/xray-core/proxy"
+	"github.com/blackhiden/xray-core/transport"
+	"github.com/blackhiden/xray-core/transport/internet/stat"
 )
 
 func (s *ServerUDPSession) UpdateConn(conn stat.Connection) {

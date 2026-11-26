@@ -5,10 +5,10 @@ import (
 	"io"
 	"testing"
 
+	"github.com/blackhiden/xray-core/common/buf"
+	"github.com/blackhiden/xray-core/common/errors"
+	"github.com/blackhiden/xray-core/testing/mocks"
 	"github.com/golang/mock/gomock"
-	"github.com/xtls/xray-core/common/buf"
-	"github.com/xtls/xray-core/common/errors"
-	"github.com/xtls/xray-core/testing/mocks"
 )
 
 func TestReadError(t *testing.T) {

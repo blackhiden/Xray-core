@@ -1,9 +1,9 @@
 package routing
 
 import (
-	"github.com/xtls/xray-core/common"
-	"github.com/xtls/xray-core/common/serial"
-	"github.com/xtls/xray-core/features"
+	"github.com/blackhiden/xray-core/common"
+	"github.com/blackhiden/xray-core/common/serial"
+	"github.com/blackhiden/xray-core/features"
 )
 
 // Router is a feature to choose an outbound tag for the given request.

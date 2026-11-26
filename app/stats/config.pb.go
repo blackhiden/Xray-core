@@ -128,8 +128,8 @@ const file_app_stats_config_proto_rawDesc = "" +
 	"\x0fSubscriberLimit\x18\x02 \x01(\x05R\x0fSubscriberLimit\x12\x1e\n" +
 	"\n" +
 	"BufferSize\x18\x03 \x01(\x05R\n" +
-	"BufferSizeBL\n" +
-	"\x12com.xray.app.statsP\x01Z#github.com/xtls/xray-core/app/stats\xaa\x02\x0eXray.App.Statsb\x06proto3"
+	"BufferSizeBR\n" +
+	"\x12com.xray.app.statsP\x01Z)github.com/blackhiden/xray-core/app/stats\xaa\x02\x0eXray.App.Statsb\x06proto3"
 
 var (
 	file_app_stats_config_proto_rawDescOnce sync.Once

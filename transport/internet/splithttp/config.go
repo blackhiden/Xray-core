@@ -9,12 +9,12 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/xtls/xray-core/common"
-	"github.com/xtls/xray-core/common/buf"
-	"github.com/xtls/xray-core/common/crypto"
-	"github.com/xtls/xray-core/common/utils"
-	"github.com/xtls/xray-core/common/uuid"
-	"github.com/xtls/xray-core/transport/internet"
+	"github.com/blackhiden/xray-core/common"
+	"github.com/blackhiden/xray-core/common/buf"
+	"github.com/blackhiden/xray-core/common/crypto"
+	"github.com/blackhiden/xray-core/common/utils"
+	"github.com/blackhiden/xray-core/common/uuid"
+	"github.com/blackhiden/xray-core/transport/internet"
 )
 
 func (c *Config) GetNormalizedPath() string {

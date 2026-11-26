@@ -4,10 +4,10 @@ import (
 	"context"
 	_ "unsafe"
 
-	"github.com/xtls/xray-core/common/ctx"
-	"github.com/xtls/xray-core/common/net"
-	"github.com/xtls/xray-core/features/outbound"
-	"github.com/xtls/xray-core/features/routing"
+	"github.com/blackhiden/xray-core/common/ctx"
+	"github.com/blackhiden/xray-core/common/net"
+	"github.com/blackhiden/xray-core/features/outbound"
+	"github.com/blackhiden/xray-core/features/routing"
 )
 
 //go:linkname IndependentCancelCtx context.newCancelCtx

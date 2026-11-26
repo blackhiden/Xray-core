@@ -7,7 +7,7 @@
 package hysteria
 
 import (
-	protocol "github.com/xtls/xray-core/common/protocol"
+	protocol "github.com/blackhiden/xray-core/common/protocol"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -118,8 +118,8 @@ const file_proxy_hysteria_config_proto_rawDesc = "" +
 	"\fClientConfig\x12<\n" +
 	"\x06server\x18\x01 \x01(\v2$.xray.common.protocol.ServerEndpointR\x06server\"@\n" +
 	"\fServerConfig\x120\n" +
-	"\x05users\x18\x01 \x03(\v2\x1a.xray.common.protocol.UserR\x05usersB[\n" +
-	"\x17com.xray.proxy.hysteriaP\x01Z(github.com/xtls/xray-core/proxy/hysteria\xaa\x02\x13Xray.Proxy.Hysteriab\x06proto3"
+	"\x05users\x18\x01 \x03(\v2\x1a.xray.common.protocol.UserR\x05usersBa\n" +
+	"\x17com.xray.proxy.hysteriaP\x01Z.github.com/blackhiden/xray-core/proxy/hysteria\xaa\x02\x13Xray.Proxy.Hysteriab\x06proto3"
 
 var (
 	file_proxy_hysteria_config_proto_rawDescOnce sync.Once

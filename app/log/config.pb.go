@@ -7,7 +7,7 @@
 package log
 
 import (
-	log "github.com/xtls/xray-core/common/log"
+	log "github.com/blackhiden/xray-core/common/log"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -183,8 +183,8 @@ const file_app_log_config_proto_rawDesc = "" +
 	"\x04None\x10\x00\x12\v\n" +
 	"\aConsole\x10\x01\x12\b\n" +
 	"\x04File\x10\x02\x12\t\n" +
-	"\x05Event\x10\x03BF\n" +
-	"\x10com.xray.app.logP\x01Z!github.com/xtls/xray-core/app/log\xaa\x02\fXray.App.Logb\x06proto3"
+	"\x05Event\x10\x03BL\n" +
+	"\x10com.xray.app.logP\x01Z'github.com/blackhiden/xray-core/app/log\xaa\x02\fXray.App.Logb\x06proto3"
 
 var (
 	file_app_log_config_proto_rawDescOnce sync.Once

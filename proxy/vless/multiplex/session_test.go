@@ -5,9 +5,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/xtls/xray-core/common/buf"
-	"github.com/xtls/xray-core/transport"
-	"github.com/xtls/xray-core/transport/pipe"
+	"github.com/blackhiden/xray-core/common/buf"
+	"github.com/blackhiden/xray-core/transport"
+	"github.com/blackhiden/xray-core/transport/pipe"
 )
 
 func TestCarrierAdmission(t *testing.T) {

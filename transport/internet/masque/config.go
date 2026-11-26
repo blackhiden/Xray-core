@@ -3,8 +3,8 @@ package masque
 import (
 	"time"
 
-	"github.com/xtls/xray-core/common"
-	"github.com/xtls/xray-core/transport/internet"
+	"github.com/blackhiden/xray-core/common"
+	"github.com/blackhiden/xray-core/transport/internet"
 )
 
 const protocolName = "masque"

@@ -12,8 +12,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/xtls/xray-core/common/errors"
-	"github.com/xtls/xray-core/transport/internet"
+	"github.com/blackhiden/xray-core/common/errors"
+	"github.com/blackhiden/xray-core/transport/internet"
 )
 
 type authTemplate struct {

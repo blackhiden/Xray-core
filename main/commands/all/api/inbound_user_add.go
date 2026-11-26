@@ -4,23 +4,23 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/xtls/xray-core/common/protocol"
+	"github.com/blackhiden/xray-core/common/protocol"
 
-	handlerService "github.com/xtls/xray-core/app/proxyman/command"
-	cserial "github.com/xtls/xray-core/common/serial"
+	handlerService "github.com/blackhiden/xray-core/app/proxyman/command"
+	cserial "github.com/blackhiden/xray-core/common/serial"
 
-	"github.com/xtls/xray-core/core"
-	"github.com/xtls/xray-core/infra/conf"
-	"github.com/xtls/xray-core/infra/conf/serial"
-	"github.com/xtls/xray-core/proxy/hysteria"
-	"github.com/xtls/xray-core/proxy/masque"
-	"github.com/xtls/xray-core/proxy/shadowsocks"
-	"github.com/xtls/xray-core/proxy/shadowsocks_2022"
-	"github.com/xtls/xray-core/proxy/trojan"
-	vlessin "github.com/xtls/xray-core/proxy/vless/inbound"
-	vmessin "github.com/xtls/xray-core/proxy/vmess/inbound"
+	"github.com/blackhiden/xray-core/core"
+	"github.com/blackhiden/xray-core/infra/conf"
+	"github.com/blackhiden/xray-core/infra/conf/serial"
+	"github.com/blackhiden/xray-core/proxy/hysteria"
+	"github.com/blackhiden/xray-core/proxy/masque"
+	"github.com/blackhiden/xray-core/proxy/shadowsocks"
+	"github.com/blackhiden/xray-core/proxy/shadowsocks_2022"
+	"github.com/blackhiden/xray-core/proxy/trojan"
+	vlessin "github.com/blackhiden/xray-core/proxy/vless/inbound"
+	vmessin "github.com/blackhiden/xray-core/proxy/vmess/inbound"
 
-	"github.com/xtls/xray-core/main/commands/base"
+	"github.com/blackhiden/xray-core/main/commands/base"
 )
 
 var cmdAddInboundUsers = &base.Command{

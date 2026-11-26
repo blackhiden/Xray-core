@@ -7,10 +7,10 @@ import (
 	"testing"
 	"time"
 
+	"github.com/blackhiden/xray-core/common/net"
+	"github.com/blackhiden/xray-core/common/session"
+	"github.com/blackhiden/xray-core/transport/internet/finalmask"
 	"github.com/pires/go-proxyproto"
-	"github.com/xtls/xray-core/common/net"
-	"github.com/xtls/xray-core/common/session"
-	"github.com/xtls/xray-core/transport/internet/finalmask"
 )
 
 func TestClientHeader(t *testing.T) {

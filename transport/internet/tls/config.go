@@ -13,12 +13,12 @@ import (
 	"sync"
 	"time"
 
-	"github.com/xtls/xray-core/common/errors"
-	"github.com/xtls/xray-core/common/net"
-	"github.com/xtls/xray-core/common/ocsp"
-	"github.com/xtls/xray-core/common/platform/filesystem"
-	"github.com/xtls/xray-core/common/protocol/tls/cert"
-	"github.com/xtls/xray-core/transport/internet"
+	"github.com/blackhiden/xray-core/common/errors"
+	"github.com/blackhiden/xray-core/common/net"
+	"github.com/blackhiden/xray-core/common/ocsp"
+	"github.com/blackhiden/xray-core/common/platform/filesystem"
+	"github.com/blackhiden/xray-core/common/protocol/tls/cert"
+	"github.com/blackhiden/xray-core/transport/internet"
 	"golang.org/x/crypto/x509roots/fallback/bundle"
 )
 

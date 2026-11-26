@@ -7,8 +7,8 @@
 package dns
 
 import (
-	geodata "github.com/xtls/xray-core/common/geodata"
-	net "github.com/xtls/xray-core/common/net"
+	geodata "github.com/blackhiden/xray-core/common/geodata"
+	net "github.com/blackhiden/xray-core/common/net"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -508,8 +508,8 @@ const file_app_dns_config_proto_rawDesc = "" +
 	"\x06USE_IP\x10\x00\x12\v\n" +
 	"\aUSE_IP4\x10\x01\x12\v\n" +
 	"\aUSE_IP6\x10\x02\x12\v\n" +
-	"\aUSE_SYS\x10\x03BF\n" +
-	"\x10com.xray.app.dnsP\x01Z!github.com/xtls/xray-core/app/dns\xaa\x02\fXray.App.Dnsb\x06proto3"
+	"\aUSE_SYS\x10\x03BL\n" +
+	"\x10com.xray.app.dnsP\x01Z'github.com/blackhiden/xray-core/app/dns\xaa\x02\fXray.App.Dnsb\x06proto3"
 
 var (
 	file_app_dns_config_proto_rawDescOnce sync.Once

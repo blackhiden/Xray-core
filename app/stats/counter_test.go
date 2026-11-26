@@ -4,9 +4,9 @@ import (
 	"context"
 	"testing"
 
-	. "github.com/xtls/xray-core/app/stats"
-	"github.com/xtls/xray-core/common"
-	"github.com/xtls/xray-core/features/stats"
+	. "github.com/blackhiden/xray-core/app/stats"
+	"github.com/blackhiden/xray-core/common"
+	"github.com/blackhiden/xray-core/features/stats"
 )
 
 func TestStatsCounter(t *testing.T) {

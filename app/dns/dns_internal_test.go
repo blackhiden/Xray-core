@@ -4,8 +4,8 @@ import (
 	"context"
 	"testing"
 
-	"github.com/xtls/xray-core/common/net"
-	feature_dns "github.com/xtls/xray-core/features/dns"
+	"github.com/blackhiden/xray-core/common/net"
+	feature_dns "github.com/blackhiden/xray-core/features/dns"
 )
 
 // fakeServer stands in for any name server that is not the system resolver.

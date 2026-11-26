@@ -9,8 +9,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/xtls/xray-core/common/errors"
-	"github.com/xtls/xray-core/proxy/tun"
+	"github.com/blackhiden/xray-core/common/errors"
+	"github.com/blackhiden/xray-core/proxy/tun"
 	"google.golang.org/protobuf/proto"
 )
 

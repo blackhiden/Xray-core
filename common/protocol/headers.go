@@ -3,8 +3,8 @@ package protocol
 import (
 	"runtime"
 
-	"github.com/xtls/xray-core/common/bitmask"
-	"github.com/xtls/xray-core/common/net"
+	"github.com/blackhiden/xray-core/common/bitmask"
+	"github.com/blackhiden/xray-core/common/net"
 	"golang.org/x/sys/cpu"
 )
 

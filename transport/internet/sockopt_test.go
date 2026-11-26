@@ -4,11 +4,11 @@ import (
 	"context"
 	"testing"
 
+	"github.com/blackhiden/xray-core/common"
+	"github.com/blackhiden/xray-core/common/buf"
+	"github.com/blackhiden/xray-core/testing/servers/tcp"
+	. "github.com/blackhiden/xray-core/transport/internet"
 	"github.com/google/go-cmp/cmp"
-	"github.com/xtls/xray-core/common"
-	"github.com/xtls/xray-core/common/buf"
-	"github.com/xtls/xray-core/testing/servers/tcp"
-	. "github.com/xtls/xray-core/transport/internet"
 )
 
 func TestTCPFastOpen(t *testing.T) {

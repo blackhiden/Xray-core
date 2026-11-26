@@ -4,8 +4,8 @@ import (
 	"crypto/rand"
 	"io"
 
-	"github.com/xtls/xray-core/common/dice"
-	"github.com/xtls/xray-core/common/net"
+	"github.com/blackhiden/xray-core/common/dice"
+	"github.com/blackhiden/xray-core/common/net"
 )
 
 func (c *Control) FillInRandom() {

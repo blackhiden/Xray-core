@@ -5,17 +5,17 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/xtls/xray-core/common"
-	"github.com/xtls/xray-core/common/dice"
-	"github.com/xtls/xray-core/common/errors"
-	"github.com/xtls/xray-core/common/net"
-	"github.com/xtls/xray-core/common/net/cnc"
-	"github.com/xtls/xray-core/common/session"
-	"github.com/xtls/xray-core/features/dns"
-	"github.com/xtls/xray-core/features/outbound"
-	"github.com/xtls/xray-core/transport"
-	"github.com/xtls/xray-core/transport/internet/stat"
-	"github.com/xtls/xray-core/transport/pipe"
+	"github.com/blackhiden/xray-core/common"
+	"github.com/blackhiden/xray-core/common/dice"
+	"github.com/blackhiden/xray-core/common/errors"
+	"github.com/blackhiden/xray-core/common/net"
+	"github.com/blackhiden/xray-core/common/net/cnc"
+	"github.com/blackhiden/xray-core/common/session"
+	"github.com/blackhiden/xray-core/features/dns"
+	"github.com/blackhiden/xray-core/features/outbound"
+	"github.com/blackhiden/xray-core/transport"
+	"github.com/blackhiden/xray-core/transport/internet/stat"
+	"github.com/blackhiden/xray-core/transport/pipe"
 )
 
 // Dialer is the interface for dialing outbound connections.

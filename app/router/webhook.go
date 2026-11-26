@@ -11,10 +11,10 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/xtls/xray-core/common/errors"
-	"github.com/xtls/xray-core/common/utils"
-	"github.com/xtls/xray-core/features/routing"
-	routing_session "github.com/xtls/xray-core/features/routing/session"
+	"github.com/blackhiden/xray-core/common/errors"
+	"github.com/blackhiden/xray-core/common/utils"
+	"github.com/blackhiden/xray-core/features/routing"
+	routing_session "github.com/blackhiden/xray-core/features/routing/session"
 )
 
 func ptr[T any](v T) *T { return &v }

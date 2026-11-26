@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	. "github.com/xtls/xray-core/common"
+	. "github.com/blackhiden/xray-core/common"
 )
 
 type TConfig struct {

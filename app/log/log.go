@@ -2,16 +2,22 @@ package log
 
 import (
 	"context"
+	"encoding/json"
 	"net"
+	"os"
 	"regexp"
 	"strconv"
 	"strings"
 	"sync"
+	"time"
 
-	"github.com/xtls/xray-core/common"
-	"github.com/xtls/xray-core/common/errors"
-	"github.com/xtls/xray-core/common/log"
+	"github.com/blackhiden/xray-core/common"
+	"github.com/blackhiden/xray-core/common/errors"
+	"github.com/blackhiden/xray-core/common/log"
+	"github.com/blackhiden/xray-core/common/serial"
 )
+
+const liveFlowEventPrefix = "V2RAYA_LIVE_FLOW "
 
 // Instance is a log.Handler that handles logs.
 type Instance struct {
@@ -23,6 +29,16 @@ type Instance struct {
 	dns          bool
 	mask4        int
 	mask6        int
+}
+
+// liveFlowEvent is written as one JSON line to stdout when the v2rayA service
+// starts this core with V2RAYA_LIVE_FLOW=1. This lets the parent process
+// consume actual selected-route metadata without changing the public API.
+type liveFlowEvent struct {
+	Source      string `json:"source"`
+	Destination string `json:"destination"`
+	Detour      string `json:"detour,omitempty"`
+	Timestamp   int64  `json:"timestamp"`
 }
 
 // New creates a new log.Instance based on the given config.
@@ -103,6 +119,31 @@ func (g *Instance) Start() error {
 	return g.startInternal()
 }
 
+// emitLiveFlowEvent writes an accepted access message after routing has set
+// Detour to the selected outbound. This remains disabled for standalone Xray
+// deployments and is not an access-log replacement.
+func emitLiveFlowEvent(msg *log.AccessMessage) {
+	if os.Getenv("V2RAYA_LIVE_FLOW") != "1" || msg == nil || msg.Status != log.AccessAccepted {
+		return
+	}
+
+	event := liveFlowEvent{
+		Source:      serial.ToString(msg.From),
+		Destination: serial.ToString(msg.To),
+		Detour:      msg.Detour,
+		Timestamp:   time.Now().UnixMilli(),
+	}
+	if event.Source == "" || event.Destination == "" || len(event.Source) > 512 || len(event.Destination) > 512 || len(event.Detour) > 512 {
+		return
+	}
+
+	encoded, err := json.Marshal(event)
+	if err != nil {
+		return
+	}
+	_, _ = os.Stdout.Write(append(append([]byte(liveFlowEventPrefix), encoded...), '\n'))
+}
+
 // Handle implements log.Handler.
 func (g *Instance) Handle(msg log.Message) {
 	g.RLock()
@@ -125,6 +166,7 @@ func (g *Instance) Handle(msg log.Message) {
 
 	switch msg := msg.(type) {
 	case *log.AccessMessage:
+		emitLiveFlowEvent(msg)
 		if g.accessLogger != nil {
 			g.accessLogger.Handle(Msg)
 		}

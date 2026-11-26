@@ -7,8 +7,8 @@ import (
 	"net"
 	"strconv"
 
-	"github.com/xtls/xray-core/common/errors"
-	"github.com/xtls/xray-core/common/platform"
+	"github.com/blackhiden/xray-core/common/errors"
+	"github.com/blackhiden/xray-core/common/platform"
 	"golang.org/x/sys/unix"
 )
 

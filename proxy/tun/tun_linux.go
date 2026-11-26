@@ -10,9 +10,9 @@ import (
 	"strconv"
 	"sync"
 
+	"github.com/blackhiden/xray-core/common/errors"
+	"github.com/blackhiden/xray-core/common/platform"
 	"github.com/vishvananda/netlink"
-	"github.com/xtls/xray-core/common/errors"
-	"github.com/xtls/xray-core/common/platform"
 	"golang.org/x/sys/unix"
 )
 

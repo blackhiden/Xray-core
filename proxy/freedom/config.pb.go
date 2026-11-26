@@ -7,11 +7,11 @@
 package freedom
 
 import (
-	geodata "github.com/xtls/xray-core/common/geodata"
-	log "github.com/xtls/xray-core/common/log"
-	net "github.com/xtls/xray-core/common/net"
-	protocol "github.com/xtls/xray-core/common/protocol"
-	internet "github.com/xtls/xray-core/transport/internet"
+	geodata "github.com/blackhiden/xray-core/common/geodata"
+	log "github.com/blackhiden/xray-core/common/log"
+	net "github.com/blackhiden/xray-core/common/net"
+	protocol "github.com/blackhiden/xray-core/common/protocol"
+	internet "github.com/blackhiden/xray-core/transport/internet"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -635,8 +635,8 @@ const file_proxy_freedom_config_proto_rawDesc = "" +
 	"\n" +
 	"RuleAction\x12\t\n" +
 	"\x05Allow\x10\x00\x12\t\n" +
-	"\x05Block\x10\x01BX\n" +
-	"\x16com.xray.proxy.freedomP\x01Z'github.com/xtls/xray-core/proxy/freedom\xaa\x02\x12Xray.Proxy.Freedomb\x06proto3"
+	"\x05Block\x10\x01B^\n" +
+	"\x16com.xray.proxy.freedomP\x01Z-github.com/blackhiden/xray-core/proxy/freedom\xaa\x02\x12Xray.Proxy.Freedomb\x06proto3"
 
 var (
 	file_proxy_freedom_config_proto_rawDescOnce sync.Once

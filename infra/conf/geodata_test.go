@@ -3,8 +3,8 @@ package conf_test
 import (
 	"testing"
 
-	"github.com/xtls/xray-core/app/geodata"
-	. "github.com/xtls/xray-core/infra/conf"
+	"github.com/blackhiden/xray-core/app/geodata"
+	. "github.com/blackhiden/xray-core/infra/conf"
 )
 
 func TestGeodataConfig(t *testing.T) {

@@ -3,8 +3,8 @@ package xicmp
 import (
 	"errors"
 
-	"github.com/xtls/xray-core/common/net"
-	"github.com/xtls/xray-core/transport/internet/finalmask"
+	"github.com/blackhiden/xray-core/common/net"
+	"github.com/blackhiden/xray-core/transport/internet/finalmask"
 )
 
 func (c *Config) HandleDial() {}

@@ -20,15 +20,15 @@ import (
 
 	"github.com/apernet/quic-go"
 	"github.com/apernet/quic-go/http3"
-	xnet "github.com/xtls/xray-core/common/net"
-	"github.com/xtls/xray-core/common/net/cnc"
-	"github.com/xtls/xray-core/common/protocol/tls/cert"
-	"github.com/xtls/xray-core/common/utils"
-	"github.com/xtls/xray-core/transport/internet"
-	"github.com/xtls/xray-core/transport/internet/finalmask"
-	"github.com/xtls/xray-core/transport/internet/finalmask/noise"
-	"github.com/xtls/xray-core/transport/internet/splithttp"
-	"github.com/xtls/xray-core/transport/internet/tls"
+	xnet "github.com/blackhiden/xray-core/common/net"
+	"github.com/blackhiden/xray-core/common/net/cnc"
+	"github.com/blackhiden/xray-core/common/protocol/tls/cert"
+	"github.com/blackhiden/xray-core/common/utils"
+	"github.com/blackhiden/xray-core/transport/internet"
+	"github.com/blackhiden/xray-core/transport/internet/finalmask"
+	"github.com/blackhiden/xray-core/transport/internet/finalmask/noise"
+	"github.com/blackhiden/xray-core/transport/internet/splithttp"
+	"github.com/blackhiden/xray-core/transport/internet/tls"
 )
 
 func recordingTLSListener(t *testing.T, sni *string, mu *sync.Mutex) net.Listener {

@@ -7,20 +7,20 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/xtls/xray-core/app/dispatcher"
-	"github.com/xtls/xray-core/app/proxyman"
-	"github.com/xtls/xray-core/app/stats"
-	"github.com/xtls/xray-core/common/errors"
-	"github.com/xtls/xray-core/common/geodata"
-	"github.com/xtls/xray-core/common/net"
-	"github.com/xtls/xray-core/common/serial"
-	core "github.com/xtls/xray-core/core"
-	"github.com/xtls/xray-core/proxy/freedom"
-	"github.com/xtls/xray-core/proxy/masque"
-	"github.com/xtls/xray-core/proxy/vless"
-	"github.com/xtls/xray-core/proxy/vless/inbound"
-	"github.com/xtls/xray-core/proxy/vless/outbound"
-	"github.com/xtls/xray-core/transport/internet"
+	"github.com/blackhiden/xray-core/app/dispatcher"
+	"github.com/blackhiden/xray-core/app/proxyman"
+	"github.com/blackhiden/xray-core/app/stats"
+	"github.com/blackhiden/xray-core/common/errors"
+	"github.com/blackhiden/xray-core/common/geodata"
+	"github.com/blackhiden/xray-core/common/net"
+	"github.com/blackhiden/xray-core/common/serial"
+	core "github.com/blackhiden/xray-core/core"
+	"github.com/blackhiden/xray-core/proxy/freedom"
+	"github.com/blackhiden/xray-core/proxy/masque"
+	"github.com/blackhiden/xray-core/proxy/vless"
+	"github.com/blackhiden/xray-core/proxy/vless/inbound"
+	"github.com/blackhiden/xray-core/proxy/vless/outbound"
+	"github.com/blackhiden/xray-core/transport/internet"
 	"google.golang.org/protobuf/proto"
 )
 
@@ -233,13 +233,15 @@ func validateOutboundTransportSecurity(rawConfig interface{}, senderSettings *pr
 			return nil
 		}
 		if requiresTransportSecurity(vlessCfg.Address) {
-			return errors.New("vless without TLS or other encryption is prohibited unless the server address is a private IP or domain")
+			addr := vlessCfg.Address.Address.String()
+			return errors.New("vless without TLS or other encryption is prohibited unless the server address is a private IP or domain (server: " + addr + ")")
 		}
 	}
 
 	if tjCfg, ok := rawConfig.(*TrojanClientConfig); ok {
 		if requiresTransportSecurity(tjCfg.Servers[0].Address) {
-			return errors.New("trojan without TLS is prohibited unless the server address is a private IP or domain")
+			addr := tjCfg.Servers[0].Address.Address.String()
+			return errors.New("trojan without TLS is prohibited unless the server address is a private IP or domain (server: " + addr + ")")
 		}
 	}
 

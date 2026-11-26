@@ -6,8 +6,8 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/xtls/xray-core/common"
-	"github.com/xtls/xray-core/common/task"
+	"github.com/blackhiden/xray-core/common"
+	"github.com/blackhiden/xray-core/common/task"
 )
 
 type ActivityUpdater interface {

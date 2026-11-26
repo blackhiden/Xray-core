@@ -4,14 +4,14 @@ import (
 	"context"
 	"sync"
 
-	"github.com/xtls/xray-core/app/observatory"
-	"github.com/xtls/xray-core/common"
-	"github.com/xtls/xray-core/common/errors"
-	"github.com/xtls/xray-core/common/signal/done"
-	"github.com/xtls/xray-core/core"
-	"github.com/xtls/xray-core/features/extension"
-	"github.com/xtls/xray-core/features/outbound"
-	"github.com/xtls/xray-core/features/routing"
+	"github.com/blackhiden/xray-core/app/observatory"
+	"github.com/blackhiden/xray-core/common"
+	"github.com/blackhiden/xray-core/common/errors"
+	"github.com/blackhiden/xray-core/common/signal/done"
+	"github.com/blackhiden/xray-core/core"
+	"github.com/blackhiden/xray-core/features/extension"
+	"github.com/blackhiden/xray-core/features/outbound"
+	"github.com/blackhiden/xray-core/features/routing"
 	"google.golang.org/protobuf/proto"
 )
 

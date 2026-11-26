@@ -5,11 +5,11 @@ import (
 	"net"
 	"testing"
 
+	"github.com/blackhiden/xray-core/app/log"
+	"github.com/blackhiden/xray-core/common"
+	clog "github.com/blackhiden/xray-core/common/log"
+	"github.com/blackhiden/xray-core/testing/mocks"
 	"github.com/golang/mock/gomock"
-	"github.com/xtls/xray-core/app/log"
-	"github.com/xtls/xray-core/common"
-	clog "github.com/xtls/xray-core/common/log"
-	"github.com/xtls/xray-core/testing/mocks"
 )
 
 func TestCustomLogHandler(t *testing.T) {

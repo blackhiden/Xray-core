@@ -4,7 +4,7 @@ import (
 	"reflect"
 	"testing"
 
-	. "github.com/xtls/xray-core/common/geodata/strmatcher"
+	. "github.com/blackhiden/xray-core/common/geodata/strmatcher"
 )
 
 func TestDomainMatcherSet(t *testing.T) {

@@ -4,7 +4,7 @@ import (
 	"encoding/binary"
 	"errors"
 
-	"github.com/xtls/xray-core/common"
+	"github.com/blackhiden/xray-core/common"
 )
 
 type SniffHeader struct{}
