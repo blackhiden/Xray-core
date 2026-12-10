@@ -8,8 +8,8 @@ import (
 	"sync"
 	"time"
 
-	xnet "github.com/xtls/xray-core/common/net"
-	"github.com/xtls/xray-core/transport/internet/finalmask"
+	xnet "github.com/blackhiden/xray-core/common/net"
+	"github.com/blackhiden/xray-core/transport/internet/finalmask"
 )
 
 const (

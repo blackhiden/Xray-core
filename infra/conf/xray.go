@@ -232,15 +232,15 @@ func validateOutboundTransportSecurity(rawConfig interface{}, senderSettings *pr
 		if vlessCfg.Encryption != "" && vlessCfg.Encryption != "none" {
 			return nil
 		}
-		if requiresTransportSecurity(vlessCfg.Address) {
+		if requiresTransportSecurity(&vlessCfg.Address) {
 			addr := vlessCfg.Address.Address.String()
 			return errors.New("vless without TLS or other encryption is prohibited unless the server address is a private IP or domain (server: " + addr + ")")
 		}
 	}
 
 	if tjCfg, ok := rawConfig.(*TrojanClientConfig); ok {
-		if requiresTransportSecurity(tjCfg.Servers[0].Address) {
-			addr := tjCfg.Servers[0].Address.Address.String()
+		if requiresTransportSecurity(&tjCfg.Address) {
+			addr := tjCfg.Address.Address.String()
 			return errors.New("trojan without TLS is prohibited unless the server address is a private IP or domain (server: " + addr + ")")
 		}
 	}

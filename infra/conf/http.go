@@ -1,9 +1,6 @@
 package conf
 
 import (
-	"encoding/json"
-
-	"github.com/blackhiden/xray-core/common/errors"
 	"github.com/blackhiden/xray-core/common/protocol"
 	"github.com/blackhiden/xray-core/common/serial"
 	"github.com/blackhiden/xray-core/proxy/http"

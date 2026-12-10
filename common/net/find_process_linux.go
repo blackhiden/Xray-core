@@ -15,8 +15,8 @@ import (
 	"github.com/vishvananda/netlink/nl"
 	"golang.org/x/sys/unix"
 
-	"github.com/xtls/blackhiden/common/bytespool"
-	"github.com/xtls/blackhiden/common/errors"
+	"github.com/blackhiden/xray-core/common/bytespool"
+	"github.com/blackhiden/xray-core/common/errors"
 )
 
 func FindProcess(network, srcIP string, srcPort uint16, destIP string, destPort uint16) (PID int, Name string, AbsolutePath string, err error) {

@@ -2,25 +2,23 @@
 
 ## Objective
 
-Create the next Git Flow release and leave the repository clean.
+Resolve the current merge conflict while preserving `github.com/blackhiden/xray-core` module paths.
 
 ## Progress
 
-- Release branch `release/v26.11.12` was created from `dev`.
-- Repository is clean on `dev` before the release commit.
-- `git-flow` 1.12.3 is available.
-- `main` and `develop` exist; `dev` is also an active development branch.
-- Latest numeric release tag: `v26.11.11`.
-- Calculated next tag: `v26.11.12`; it does not already exist.
-- No existing release branch was found.
-- Missing required root documentation is being created and staged for inclusion.
-- `develop` is stale and not an ancestor of `main`; `dev` is an ancestor of `main` and tracks `origin/dev`.
+- Reviewed root and `docs/` documentation, including `docs/flowrelease.md`.
+- Confirmed `docs/MERGE-PRESERVATION.md` and `AGENTS.md` do not exist.
+- Resolved all unmerged paths in favor of `HEAD` (`github.com/blackhiden/xray-core`).
+- Replaced remaining internal `github.com/xtls/xray-core` and malformed `github.com/xtls/blackhiden` imports with `github.com/blackhiden/xray-core`.
+- Fixed merge-result build mismatches in `infra/conf`, Shadowsocks 2022, and VMess encoding tests.
+- Found no merge markers or remaining merge-stage unmerged paths.
+- Focused Go package tests pass.
 
 ## Decisions
 
-- Increment the final numeric component of `v26.11.11` to `v26.11.12`, preserving the existing `vYY.M.D` format.
-- Align the Git Flow development branch setting to `dev` before starting the release, avoiding stale `develop` history.
+- The blackhiden module path is authoritative for every merge conflict and internal module import.
+- External `github.com/xtls/reality` imports remain unchanged because they are third-party dependencies, not the xray-core module.
 
 ## Known Issues
 
-- The local Git Flow configuration names `develop`, while the active remote-tracking development branch is `dev`; verify and align before starting the release.
+- The merge is still in progress and requires a merge commit when verification completes.
