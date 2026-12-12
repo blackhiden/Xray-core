@@ -28,5 +28,6 @@ Resolve the in-progress merge of `upstream/main` (`ea4ba94d`) into `dev` while p
 
 ## Known Issues
 
-- The merge is still in progress and requires a merge commit when verification completes.
+- Merge committed as `a2cd0020` (parents `dda551ae` and `ea4ba94d`).
 - Geodata-dependent tests (`app/dns`, `app/router`, `common/geodata`) fail without the downloaded `resources/*.dat` files; this is environmental and reproduces on upstream.
+- `go vet ./...` reports pre-existing upstream warnings (protobuf lock copies, discarded `context.WithTimeout` cancel, `t.Fatal` from a non-test goroutine); none are introduced by this merge.
