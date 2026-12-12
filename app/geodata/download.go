@@ -12,14 +12,14 @@ import (
 	"path/filepath"
 	"time"
 
+	utls "github.com/refraction-networking/utls"
+	"github.com/blackhiden/xray-core/app/routing"
 	"github.com/blackhiden/xray-core/common/errors"
 	"github.com/blackhiden/xray-core/common/net"
 	"github.com/blackhiden/xray-core/common/platform/filesystem"
 	"github.com/blackhiden/xray-core/common/task"
 	"github.com/blackhiden/xray-core/common/utils"
-	"github.com/blackhiden/xray-core/features/routing"
 	"github.com/blackhiden/xray-core/transport/internet/tagged"
-	utls "github.com/refraction-networking/utls"
 	"golang.org/x/net/http2"
 )
 

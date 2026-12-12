@@ -10,6 +10,8 @@ import (
 	"sync/atomic"
 	"time"
 
+	"github.com/blackhiden/xray-core/app/policy"
+	"github.com/blackhiden/xray-core/app/stats"
 	"github.com/blackhiden/xray-core/common"
 	"github.com/blackhiden/xray-core/common/buf"
 	"github.com/blackhiden/xray-core/common/crypto"
@@ -24,11 +26,7 @@ import (
 	"github.com/blackhiden/xray-core/common/signal"
 	"github.com/blackhiden/xray-core/common/task"
 	"github.com/blackhiden/xray-core/common/utils"
-	"github.com/blackhiden/xray-core/core"
-	"github.com/blackhiden/xray-core/features/policy"
-	"github.com/blackhiden/xray-core/features/stats"
 	"github.com/blackhiden/xray-core/proxy"
-	"github.com/blackhiden/xray-core/transport"
 	"github.com/blackhiden/xray-core/transport/internet"
 	"github.com/blackhiden/xray-core/transport/internet/stat"
 )
@@ -62,21 +60,19 @@ func reloadEnvSettings() error {
 	return nil
 }
 
-func init() {
-	common.Must(common.RegisterConfig((*Config)(nil), func(ctx context.Context, config interface{}) (interface{}, error) {
-		h := new(Handler)
-		if streamSettings, ok := session.StreamSettingsFromContext(ctx).(*internet.MemoryStreamConfig); ok && streamSettings.SocketSettings != nil {
-			h.resolveStrategy = streamSettings.SocketSettings.DomainStrategy
-			h.usesDialerProxy = len(streamSettings.SocketSettings.DialerProxy) > 0
-		}
-		if err := core.RequireFeatures(ctx, func(pm policy.Manager) error {
-			return h.Init(config.(*Config), pm)
-		}); err != nil {
-			return nil, err
-		}
-		return h, nil
-	}))
+func New(ctx context.Context, config *Config) (*Handler, error) {
+	h := new(Handler)
+	if streamSettings, ok := session.StreamSettingsFromContext(ctx).(*internet.MemoryStreamConfig); ok && streamSettings.SocketSettings != nil {
+		h.resolveStrategy = streamSettings.SocketSettings.DomainStrategy
+		h.usesDialerProxy = len(streamSettings.SocketSettings.DialerProxy) > 0
+	}
+	if err := h.Init(config, proxy.DependenciesFromContext(ctx).Policy); err != nil {
+		return nil, err
+	}
+	return h, nil
+}
 
+func init() {
 	platform.RegisterEnvReload(reloadEnvSettings)
 
 	for i := range allNetworks {
@@ -109,7 +105,7 @@ type Firewall struct {
 
 // Handler handles Freedom connections.
 type Handler struct {
-	policyManager   policy.Manager
+	policyManager   *policy.Instance
 	config          *Config
 	firewall        []*Firewall
 	resolveStrategy internet.DomainStrategy
@@ -218,7 +214,7 @@ func (h *Handler) matchRule(network net.Network, address net.Address, port net.P
 }
 
 // Init initializes the Handler with necessary parameters.
-func (h *Handler) Init(config *Config, pm policy.Manager) error {
+func (h *Handler) Init(config *Config, pm *policy.Instance) error {
 	h.config = config
 	h.policyManager = pm
 	if h.usesDialerProxy { // freedom is not the final outbound, firewall does not apply
@@ -310,7 +306,7 @@ func isValidAddress(addr *net.IPOrDomain) bool {
 }
 
 // Process implements proxy.Outbound.
-func (h *Handler) Process(ctx context.Context, link *transport.Link, dialer internet.Dialer) error {
+func (h *Handler) Process(ctx context.Context, link *buf.Link, dialer internet.Dialer) error {
 	outbounds := session.OutboundsFromContext(ctx)
 	ob := outbounds[len(outbounds)-1]
 	if !ob.Target.IsValid() {

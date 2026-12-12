@@ -5,12 +5,12 @@ import (
 	"os"
 	"testing"
 
+	"github.com/google/go-cmp/cmp"
+	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/blackhiden/xray-core/common"
 	"github.com/blackhiden/xray-core/common/net"
 	"github.com/blackhiden/xray-core/common/protocol"
 	. "github.com/blackhiden/xray-core/infra/conf"
-	"github.com/google/go-cmp/cmp"
-	"github.com/google/go-cmp/cmp/cmpopts"
 )
 
 func TestStringListUnmarshalError(t *testing.T) {

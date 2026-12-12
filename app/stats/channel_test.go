@@ -6,9 +6,9 @@ import (
 	"testing"
 	"time"
 
+	"github.com/blackhiden/xray-core/app/stats"
 	. "github.com/blackhiden/xray-core/app/stats"
 	"github.com/blackhiden/xray-core/common"
-	"github.com/blackhiden/xray-core/features/stats"
 )
 
 func TestStatsChannel(t *testing.T) {

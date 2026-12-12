@@ -4,10 +4,10 @@ import (
 	"runtime"
 	"strings"
 
+	"github.com/blackhiden/xray-core/app/routing"
 	"github.com/blackhiden/xray-core/common/errors"
 	xlua "github.com/blackhiden/xray-core/common/lua"
 	"github.com/blackhiden/xray-core/common/net"
-	"github.com/blackhiden/xray-core/features/routing"
 	lua "github.com/yuin/gopher-lua"
 )
 

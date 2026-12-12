@@ -8,9 +8,11 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/blackhiden/xray-core/common"
+	"github.com/blackhiden/xray-core/app/policy"
+	"github.com/blackhiden/xray-core/app/routing"
 	"github.com/blackhiden/xray-core/common/antireplay"
 	"github.com/blackhiden/xray-core/common/buf"
+	c "github.com/blackhiden/xray-core/common/ctx"
 	"github.com/blackhiden/xray-core/common/errors"
 	"github.com/blackhiden/xray-core/common/log"
 	"github.com/blackhiden/xray-core/common/net"
@@ -18,17 +20,9 @@ import (
 	"github.com/blackhiden/xray-core/common/session"
 	"github.com/blackhiden/xray-core/common/utils"
 	"github.com/blackhiden/xray-core/common/uuid"
-	"github.com/blackhiden/xray-core/core"
-	"github.com/blackhiden/xray-core/features/policy"
-	"github.com/blackhiden/xray-core/features/routing"
+	"github.com/blackhiden/xray-core/proxy"
 	"github.com/blackhiden/xray-core/transport/internet/stat"
 )
-
-func init() {
-	common.Must(common.RegisterConfig((*MultiUserServerConfig)(nil), func(ctx context.Context, config interface{}) (interface{}, error) {
-		return NewMultiServer(ctx, config.(*MultiUserServerConfig))
-	}))
-}
 
 type MultiUserInbound struct {
 	sync.Mutex
@@ -40,7 +34,7 @@ type MultiUserInbound struct {
 	userCount     atomic.Int64
 	saltFilter    *antireplay.ReplayFilter[[32]byte]
 	udpCodec      *UDPMultiServerCodec
-	policyManager policy.Manager
+	policyManager *policy.Instance
 }
 
 func NewMultiServer(ctx context.Context, config *MultiUserServerConfig) (*MultiUserInbound, error) {
@@ -70,7 +64,7 @@ func NewMultiServer(ctx context.Context, config *MultiUserServerConfig) (*MultiU
 		return nil, err
 	}
 
-	v := core.MustFromContext(ctx)
+	deps := proxy.DependenciesFromContext(ctx)
 	i := &MultiUserInbound{
 		networks:      networks,
 		method:        method,
@@ -79,7 +73,7 @@ func NewMultiServer(ctx context.Context, config *MultiUserServerConfig) (*MultiU
 		usersByEmail:  &utils.TypedSyncMap[string, *protocol.MemoryUser]{},
 		saltFilter:    antireplay.NewMapFilter[[32]byte](60),
 		udpCodec:      udpCodec,
-		policyManager: v.GetFeature(policy.ManagerType()).(policy.Manager),
+		policyManager: deps.Policy,
 	}
 
 	for idx, user := range config.Users {
@@ -121,6 +115,8 @@ func (i *MultiUserInbound) AddUser(ctx context.Context, u *protocol.MemoryUser) 
 		return ErrBadKey
 	}
 
+	memAcc.Ctx, memAcc.Cancel = context.WithCancel(context.Background())
+
 	pskHash := DeriveUserPSKHash(memAcc.Key)
 	i.usersByHash.Store(pskHash, u)
 	if emailKey != "" {
@@ -146,9 +142,11 @@ func (i *MultiUserInbound) RemoveUser(ctx context.Context, email string) error {
 		return errors.New("user ", email, " not found")
 	}
 
-	pskHash := DeriveUserPSKHash(u.Account.(*MemoryAccount).Key)
+	a := u.Account.(*MemoryAccount)
+	pskHash := DeriveUserPSKHash(a.Key)
 	i.usersByHash.Delete(pskHash)
 	i.userCount.Add(-1)
+	a.Cancel()
 
 	return nil
 }
@@ -242,6 +240,10 @@ func (i *MultiUserInbound) processTCP(ctx context.Context, conn net.Conn, dispat
 	// Dispatch Connection to Xray routing with matched User
 	inbound := session.InboundFromContext(ctx)
 	inbound.User = user
+
+	var cancel context.CancelFunc
+	ctx, cancel = c.ContextWithParents(ctx, user.Account.(*MemoryAccount).Ctx)
+	defer cancel()
 
 	ctx = log.ContextWithAccessMessage(ctx, &log.AccessMessage{
 		From:   conn.RemoteAddr(),

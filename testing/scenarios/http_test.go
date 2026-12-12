@@ -11,6 +11,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/google/go-cmp/cmp"
 	"github.com/blackhiden/xray-core/app/proxyman"
 	"github.com/blackhiden/xray-core/common"
 	"github.com/blackhiden/xray-core/common/buf"
@@ -23,7 +24,6 @@ import (
 	v2http "github.com/blackhiden/xray-core/proxy/http"
 	v2httptest "github.com/blackhiden/xray-core/testing/servers/http"
 	"github.com/blackhiden/xray-core/testing/servers/tcp"
-	"github.com/google/go-cmp/cmp"
 )
 
 func TestHttpConformance(t *testing.T) {

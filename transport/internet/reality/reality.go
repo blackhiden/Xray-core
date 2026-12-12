@@ -24,14 +24,14 @@ import (
 	"time"
 	"unsafe"
 
+	utls "github.com/refraction-networking/utls"
+	"github.com/xtls/reality"
 	"github.com/blackhiden/xray-core/common/crypto"
 	"github.com/blackhiden/xray-core/common/errors"
 	"github.com/blackhiden/xray-core/common/net"
 	"github.com/blackhiden/xray-core/common/utils"
-	"github.com/blackhiden/xray-core/core"
+	"github.com/blackhiden/xray-core/common/version"
 	"github.com/blackhiden/xray-core/transport/internet/tls"
-	utls "github.com/refraction-networking/utls"
-	"github.com/xtls/reality"
 	"golang.org/x/net/http2"
 )
 
@@ -165,9 +165,9 @@ func UClient(c net.Conn, config *Config, ctx context.Context, dest net.Destinati
 		hello := uConn.HandshakeState.Hello
 		hello.SessionId = make([]byte, 32)
 		copy(hello.Raw[39:], hello.SessionId) // the fixed location of `Session ID`
-		hello.SessionId[0] = core.Version_x
-		hello.SessionId[1] = core.Version_y
-		hello.SessionId[2] = core.Version_z
+		hello.SessionId[0] = version.Major
+		hello.SessionId[1] = version.Minor
+		hello.SessionId[2] = version.Patch
 		hello.SessionId[3] = 0 // reserved
 		binary.BigEndian.PutUint32(hello.SessionId[4:], uint32(time.Now().Unix()))
 		copy(hello.SessionId[8:], config.ShortId)

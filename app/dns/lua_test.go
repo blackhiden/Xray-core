@@ -7,10 +7,10 @@ import (
 	"testing"
 	"time"
 
+	"github.com/blackhiden/xray-core/app/dns/localdns"
+	featureDNS "github.com/blackhiden/xray-core/app/dns/types"
 	"github.com/blackhiden/xray-core/common/geodata"
 	"github.com/blackhiden/xray-core/common/net"
-	featureDNS "github.com/blackhiden/xray-core/features/dns"
-	"github.com/blackhiden/xray-core/features/dns/localdns"
 	lua "github.com/yuin/gopher-lua"
 )
 

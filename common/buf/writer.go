@@ -5,9 +5,9 @@ import (
 	"net"
 	"sync"
 
+	"github.com/blackhiden/xray-core/app/stats"
 	"github.com/blackhiden/xray-core/common"
 	"github.com/blackhiden/xray-core/common/errors"
-	"github.com/blackhiden/xray-core/features/stats"
 )
 
 // BufferToBytesWriter is a Writer that writes alloc.Buffer into underlying writer.

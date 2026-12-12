@@ -7,10 +7,10 @@ import (
 	"net"
 	"testing"
 
+	"github.com/google/go-cmp/cmp"
 	"github.com/blackhiden/xray-core/common"
 	. "github.com/blackhiden/xray-core/common/buf"
 	"github.com/blackhiden/xray-core/testing/servers/tcp"
-	"github.com/google/go-cmp/cmp"
 	"golang.org/x/sync/errgroup"
 )
 

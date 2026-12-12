@@ -6,9 +6,9 @@ import (
 	"net/http"
 	"time"
 
+	"github.com/blackhiden/xray-core/app/routing"
 	"github.com/blackhiden/xray-core/common/net"
 	"github.com/blackhiden/xray-core/common/utils"
-	"github.com/blackhiden/xray-core/features/routing"
 	"github.com/blackhiden/xray-core/transport/internet/tagged"
 )
 

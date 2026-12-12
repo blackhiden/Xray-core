@@ -8,14 +8,13 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/blackhiden/xray-core/common"
+	"github.com/gorilla/websocket"
 	"github.com/blackhiden/xray-core/common/errors"
 	"github.com/blackhiden/xray-core/common/net"
 	"github.com/blackhiden/xray-core/transport/internet"
 	"github.com/blackhiden/xray-core/transport/internet/browser_dialer"
 	"github.com/blackhiden/xray-core/transport/internet/stat"
 	"github.com/blackhiden/xray-core/transport/internet/tls"
-	"github.com/gorilla/websocket"
 )
 
 // Dial dials a WebSocket connection to the given destination.
@@ -38,10 +37,6 @@ func Dial(ctx context.Context, dest net.Destination, streamSettings *internet.Me
 		}
 	}
 	return stat.Connection(conn), nil
-}
-
-func init() {
-	common.Must(internet.RegisterTransportDialer(protocolName, Dial))
 }
 
 func dialWebSocket(ctx context.Context, dest net.Destination, streamSettings *internet.MemoryStreamConfig, ed []byte) (net.Conn, error) {

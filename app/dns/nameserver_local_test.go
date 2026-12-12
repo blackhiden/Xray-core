@@ -6,8 +6,8 @@ import (
 	"time"
 
 	. "github.com/blackhiden/xray-core/app/dns"
+	"github.com/blackhiden/xray-core/app/dns/types"
 	"github.com/blackhiden/xray-core/common"
-	"github.com/blackhiden/xray-core/features/dns"
 )
 
 func TestLocalNameServer(t *testing.T) {

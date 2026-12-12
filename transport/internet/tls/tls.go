@@ -9,10 +9,10 @@ import (
 	"sync/atomic"
 	"time"
 
+	utls "github.com/refraction-networking/utls"
 	"github.com/blackhiden/xray-core/common/buf"
 	"github.com/blackhiden/xray-core/common/net"
 	"github.com/blackhiden/xray-core/common/utils"
-	utls "github.com/refraction-networking/utls"
 )
 
 type Interface interface {

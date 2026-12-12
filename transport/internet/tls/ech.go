@@ -15,16 +15,16 @@ import (
 	"sync/atomic"
 	"time"
 
+	utls "github.com/refraction-networking/utls"
 	"github.com/blackhiden/xray-core/common/crypto"
 	"github.com/blackhiden/xray-core/common/session"
-	utls "github.com/refraction-networking/utls"
 	"golang.org/x/net/http2"
 
+	"github.com/miekg/dns"
 	"github.com/blackhiden/xray-core/common/errors"
 	"github.com/blackhiden/xray-core/common/net"
 	"github.com/blackhiden/xray-core/common/utils"
 	"github.com/blackhiden/xray-core/transport/internet"
-	"github.com/miekg/dns"
 	"golang.org/x/crypto/cryptobyte"
 )
 

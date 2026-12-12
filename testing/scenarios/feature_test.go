@@ -11,8 +11,6 @@ import (
 	"github.com/blackhiden/xray-core/app/dispatcher"
 	"github.com/blackhiden/xray-core/app/log"
 	"github.com/blackhiden/xray-core/app/proxyman"
-	_ "github.com/blackhiden/xray-core/app/proxyman/inbound"
-	_ "github.com/blackhiden/xray-core/app/proxyman/outbound"
 	"github.com/blackhiden/xray-core/app/router"
 	"github.com/blackhiden/xray-core/common"
 	clog "github.com/blackhiden/xray-core/common/log"

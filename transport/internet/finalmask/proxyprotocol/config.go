@@ -1,10 +1,10 @@
 package proxyprotocol
 
 import (
+	"github.com/pires/go-proxyproto"
 	"github.com/blackhiden/xray-core/common/errors"
 	"github.com/blackhiden/xray-core/common/net"
 	"github.com/blackhiden/xray-core/transport/internet/finalmask"
-	"github.com/pires/go-proxyproto"
 )
 
 func (c *Config) WrapConnClient(conn net.Conn, dest *net.Destination, dialer *finalmask.Dialer) (net.Conn, error) {

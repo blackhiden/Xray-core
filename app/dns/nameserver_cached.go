@@ -5,11 +5,11 @@ import (
 	go_errors "errors"
 	"time"
 
+	"github.com/blackhiden/xray-core/app/dns/types"
 	"github.com/blackhiden/xray-core/common/errors"
 	"github.com/blackhiden/xray-core/common/log"
 	"github.com/blackhiden/xray-core/common/net"
 	"github.com/blackhiden/xray-core/common/signal/pubsub"
-	"github.com/blackhiden/xray-core/features/dns"
 )
 
 type CachedNameserver interface {

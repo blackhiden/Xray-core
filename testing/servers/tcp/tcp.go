@@ -7,9 +7,9 @@ import (
 
 	"github.com/blackhiden/xray-core/common/buf"
 	"github.com/blackhiden/xray-core/common/net"
+	"github.com/blackhiden/xray-core/common/pipe"
 	"github.com/blackhiden/xray-core/common/task"
 	"github.com/blackhiden/xray-core/transport/internet"
-	"github.com/blackhiden/xray-core/transport/pipe"
 )
 
 type Server struct {

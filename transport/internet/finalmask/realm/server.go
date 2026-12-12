@@ -11,9 +11,9 @@ import (
 	"sync"
 	"time"
 
+	"github.com/pion/stun/v3"
 	"github.com/blackhiden/xray-core/common"
 	"github.com/blackhiden/xray-core/common/errors"
-	"github.com/pion/stun/v3"
 )
 
 const (

@@ -6,14 +6,11 @@ import (
 
 	. "github.com/blackhiden/xray-core/app/stats"
 	"github.com/blackhiden/xray-core/common"
-	"github.com/blackhiden/xray-core/features/stats"
 )
 
 func TestStatsCounter(t *testing.T) {
-	raw, err := common.CreateObject(context.Background(), &Config{})
+	m, err := NewManager(context.Background(), &Config{})
 	common.Must(err)
-
-	m := raw.(stats.Manager)
 	c, err := m.RegisterCounter("test.counter")
 	common.Must(err)
 

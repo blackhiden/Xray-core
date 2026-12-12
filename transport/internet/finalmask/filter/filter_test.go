@@ -8,10 +8,10 @@ import (
 	"testing"
 	"time"
 
+	"github.com/pires/go-proxyproto"
 	"github.com/blackhiden/xray-core/common/geodata"
 	xnet "github.com/blackhiden/xray-core/common/net"
 	"github.com/blackhiden/xray-core/transport/internet/finalmask"
-	"github.com/pires/go-proxyproto"
 )
 
 func TestTCPFilterBeforeOtherMasks(t *testing.T) {

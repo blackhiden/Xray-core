@@ -67,3 +67,4 @@ ehthumbs.db
 *.bak
 *.tmp
 docs/flowrelease.md
+.clinerules

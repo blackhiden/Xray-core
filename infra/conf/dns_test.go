@@ -5,11 +5,11 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/google/go-cmp/cmp"
 	"github.com/blackhiden/xray-core/app/dns"
 	"github.com/blackhiden/xray-core/common/geodata"
 	"github.com/blackhiden/xray-core/common/net"
 	. "github.com/blackhiden/xray-core/infra/conf"
-	"github.com/google/go-cmp/cmp"
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/testing/protocmp"
 )

@@ -8,14 +8,14 @@ import (
 	"sync/atomic"
 	"time"
 
+	dns_feature "github.com/blackhiden/xray-core/app/dns/types"
+	"github.com/blackhiden/xray-core/app/routing"
 	"github.com/blackhiden/xray-core/common/buf"
 	"github.com/blackhiden/xray-core/common/errors"
 	"github.com/blackhiden/xray-core/common/net"
 	"github.com/blackhiden/xray-core/common/net/cnc"
 	"github.com/blackhiden/xray-core/common/protocol/dns"
 	"github.com/blackhiden/xray-core/common/session"
-	dns_feature "github.com/blackhiden/xray-core/features/dns"
-	"github.com/blackhiden/xray-core/features/routing"
 	"github.com/blackhiden/xray-core/transport/internet"
 )
 

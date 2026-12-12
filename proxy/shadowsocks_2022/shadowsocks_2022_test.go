@@ -12,21 +12,20 @@ import (
 	"testing"
 	"time"
 
+	"github.com/google/go-cmp/cmp"
+	"github.com/blackhiden/xray-core/app/policy"
 	"github.com/blackhiden/xray-core/common"
 	"github.com/blackhiden/xray-core/common/buf"
 	"github.com/blackhiden/xray-core/common/net"
 	"github.com/blackhiden/xray-core/common/protocol"
 	"github.com/blackhiden/xray-core/common/serial"
 	"github.com/blackhiden/xray-core/common/session"
-	"github.com/blackhiden/xray-core/core"
+	"github.com/blackhiden/xray-core/proxy"
 	. "github.com/blackhiden/xray-core/proxy/shadowsocks_2022"
-	"github.com/google/go-cmp/cmp"
 )
 
 func newTestContext() context.Context {
-	v, err := core.New(&core.Config{})
-	common.Must(err)
-	ctx := context.WithValue(context.Background(), core.XrayKey(1), v)
+	ctx := proxy.ContextWithDependencies(context.Background(), proxy.Dependencies{Policy: new(policy.Instance)})
 	ctx = session.ContextWithInbound(ctx, &session.Inbound{})
 	return ctx
 }

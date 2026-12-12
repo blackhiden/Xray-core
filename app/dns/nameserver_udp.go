@@ -9,6 +9,8 @@ import (
 	"sync/atomic"
 	"time"
 
+	dns_feature "github.com/blackhiden/xray-core/app/dns/types"
+	"github.com/blackhiden/xray-core/app/routing"
 	"github.com/blackhiden/xray-core/common"
 	"github.com/blackhiden/xray-core/common/buf"
 	"github.com/blackhiden/xray-core/common/errors"
@@ -16,9 +18,6 @@ import (
 	"github.com/blackhiden/xray-core/common/protocol/dns"
 	udp_proto "github.com/blackhiden/xray-core/common/protocol/udp"
 	"github.com/blackhiden/xray-core/common/task"
-	dns_feature "github.com/blackhiden/xray-core/features/dns"
-	"github.com/blackhiden/xray-core/features/routing"
-	"github.com/blackhiden/xray-core/transport"
 	"github.com/blackhiden/xray-core/transport/internet"
 	"github.com/blackhiden/xray-core/transport/internet/udp"
 	"golang.org/x/net/dns/dnsmessage"
@@ -90,12 +89,12 @@ type localUDPDispatcher struct {
 	routing.Dispatcher
 }
 
-func (*localUDPDispatcher) Dispatch(ctx context.Context, dest net.Destination) (*transport.Link, error) {
+func (*localUDPDispatcher) Dispatch(ctx context.Context, dest net.Destination) (*buf.Link, error) {
 	conn, err := internet.DialSystem(ctx, dest, nil)
 	if err != nil {
 		return nil, err
 	}
-	return &transport.Link{
+	return &buf.Link{
 		Reader: &struct {
 			buf.Reader
 			io.Closer

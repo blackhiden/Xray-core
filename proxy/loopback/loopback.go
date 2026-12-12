@@ -4,12 +4,11 @@ import (
 	"context"
 
 	proxyman "github.com/blackhiden/xray-core/app/proxyman"
-	"github.com/blackhiden/xray-core/common"
+	"github.com/blackhiden/xray-core/app/routing"
+	"github.com/blackhiden/xray-core/common/buf"
 	"github.com/blackhiden/xray-core/common/errors"
 	"github.com/blackhiden/xray-core/common/session"
-	"github.com/blackhiden/xray-core/core"
-	"github.com/blackhiden/xray-core/features/routing"
-	"github.com/blackhiden/xray-core/transport"
+	"github.com/blackhiden/xray-core/proxy"
 	"github.com/blackhiden/xray-core/transport/internet"
 )
 
@@ -19,7 +18,7 @@ type Loopback struct {
 	dispatcherInstance routing.Dispatcher
 }
 
-func (l *Loopback) Process(ctx context.Context, link *transport.Link, _ internet.Dialer) error {
+func (l *Loopback) Process(ctx context.Context, link *buf.Link, _ internet.Dialer) error {
 	outbounds := session.OutboundsFromContext(ctx)
 	ob := outbounds[len(outbounds)-1]
 	if !ob.Target.IsValid() {
@@ -63,12 +62,7 @@ func (l *Loopback) init(config *Config, dispatcherInstance routing.Dispatcher) e
 	return nil
 }
 
-func init() {
-	common.Must(common.RegisterConfig((*Config)(nil), func(ctx context.Context, config interface{}) (interface{}, error) {
-		l := new(Loopback)
-		err := core.RequireFeatures(ctx, func(dispatcherInstance routing.Dispatcher) error {
-			return l.init(config.(*Config), dispatcherInstance)
-		})
-		return l, err
-	}))
+func New(ctx context.Context, config *Config) (*Loopback, error) {
+	l := new(Loopback)
+	return l, l.init(config, proxy.DependenciesFromContext(ctx).Dispatcher)
 }

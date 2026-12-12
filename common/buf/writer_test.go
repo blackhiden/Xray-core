@@ -7,10 +7,10 @@ import (
 	"io"
 	"testing"
 
+	"github.com/google/go-cmp/cmp"
 	"github.com/blackhiden/xray-core/common"
 	. "github.com/blackhiden/xray-core/common/buf"
-	"github.com/blackhiden/xray-core/transport/pipe"
-	"github.com/google/go-cmp/cmp"
+	"github.com/blackhiden/xray-core/common/pipe"
 )
 
 func TestWriter(t *testing.T) {

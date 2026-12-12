@@ -4,6 +4,8 @@ import (
 	"context"
 	"testing"
 
+	"github.com/google/go-cmp/cmp"
+	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/blackhiden/xray-core/common"
 	"github.com/blackhiden/xray-core/common/buf"
 	"github.com/blackhiden/xray-core/common/net"
@@ -11,8 +13,6 @@ import (
 	"github.com/blackhiden/xray-core/common/uuid"
 	"github.com/blackhiden/xray-core/proxy/vmess"
 	. "github.com/blackhiden/xray-core/proxy/vmess/encoding"
-	"github.com/google/go-cmp/cmp"
-	"github.com/google/go-cmp/cmp/cmpopts"
 )
 
 func toAccount(a *vmess.Account) protocol.Account {

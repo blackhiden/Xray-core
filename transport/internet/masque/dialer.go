@@ -13,7 +13,6 @@ import (
 
 	"github.com/apernet/quic-go"
 	"github.com/apernet/quic-go/http3"
-	"github.com/blackhiden/xray-core/common"
 	"github.com/blackhiden/xray-core/common/errors"
 	"github.com/blackhiden/xray-core/common/net"
 	"github.com/blackhiden/xray-core/common/net/cnc"
@@ -340,8 +339,4 @@ func setUserAgent(header http.Header) {
 	case "golang":
 		header.Del("User-Agent")
 	}
-}
-
-func init() {
-	common.Must(internet.RegisterTransportDialer(protocolName, Dial))
 }

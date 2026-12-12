@@ -11,6 +11,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/google/go-cmp/cmp"
 	"github.com/blackhiden/xray-core/common"
 	"github.com/blackhiden/xray-core/common/buf"
 	"github.com/blackhiden/xray-core/common/net"
@@ -21,7 +22,6 @@ import (
 	. "github.com/blackhiden/xray-core/transport/internet/splithttp"
 	"github.com/blackhiden/xray-core/transport/internet/stat"
 	"github.com/blackhiden/xray-core/transport/internet/tls"
-	"github.com/google/go-cmp/cmp"
 )
 
 func Test_ListenXHAndDial(t *testing.T) {

@@ -8,6 +8,8 @@ import (
 	"testing"
 	"time"
 
+	"github.com/google/go-cmp/cmp"
+	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/blackhiden/xray-core/app/commander"
 	"github.com/blackhiden/xray-core/app/policy"
 	"github.com/blackhiden/xray-core/app/proxyman"
@@ -27,8 +29,6 @@ import (
 	"github.com/blackhiden/xray-core/proxy/vmess/inbound"
 	"github.com/blackhiden/xray-core/proxy/vmess/outbound"
 	"github.com/blackhiden/xray-core/testing/servers/tcp"
-	"github.com/google/go-cmp/cmp"
-	"github.com/google/go-cmp/cmp/cmpopts"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials/insecure"
 	"google.golang.org/protobuf/testing/protocmp"

@@ -10,7 +10,6 @@ import (
 	"github.com/blackhiden/xray-core/common/buf"
 	"github.com/blackhiden/xray-core/common/net"
 	"github.com/blackhiden/xray-core/common/session"
-	"github.com/blackhiden/xray-core/transport"
 )
 
 func TestUnconditionalBlockFastPath(t *testing.T) {
@@ -29,7 +28,7 @@ func TestUnconditionalBlockFastPath(t *testing.T) {
 				Target: net.Destination{Network: network, Address: net.DomainAddress("blocked.invalid"), Port: 443},
 			}})
 			var output bytes.Buffer
-			link := &transport.Link{
+			link := &buf.Link{
 				Reader: buf.NewReader(bytes.NewReader(nil)),
 				Writer: &buf.BufferToBytesWriter{Writer: &output},
 			}

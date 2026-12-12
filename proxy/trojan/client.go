@@ -4,7 +4,7 @@ import (
 	"context"
 	"time"
 
-	"github.com/blackhiden/xray-core/common"
+	"github.com/blackhiden/xray-core/app/policy"
 	"github.com/blackhiden/xray-core/common/buf"
 	"github.com/blackhiden/xray-core/common/errors"
 	"github.com/blackhiden/xray-core/common/net"
@@ -13,9 +13,7 @@ import (
 	"github.com/blackhiden/xray-core/common/session"
 	"github.com/blackhiden/xray-core/common/signal"
 	"github.com/blackhiden/xray-core/common/task"
-	core "github.com/blackhiden/xray-core/core"
-	"github.com/blackhiden/xray-core/features/policy"
-	"github.com/blackhiden/xray-core/transport"
+	"github.com/blackhiden/xray-core/proxy"
 	"github.com/blackhiden/xray-core/transport/internet"
 	"github.com/blackhiden/xray-core/transport/internet/stat"
 )
@@ -23,7 +21,7 @@ import (
 // Client is a inbound handler for trojan protocol
 type Client struct {
 	server        *protocol.ServerSpec
-	policyManager policy.Manager
+	policyManager *policy.Instance
 }
 
 // NewClient create a new trojan client.
@@ -36,16 +34,16 @@ func NewClient(ctx context.Context, config *ClientConfig) (*Client, error) {
 		return nil, errors.New("failed to get server spec").Base(err)
 	}
 
-	v := core.MustFromContext(ctx)
+	deps := proxy.DependenciesFromContext(ctx)
 	client := &Client{
 		server:        server,
-		policyManager: v.GetFeature(policy.ManagerType()).(policy.Manager),
+		policyManager: deps.Policy,
 	}
 	return client, nil
 }
 
 // Process implements OutboundHandler.Process().
-func (c *Client) Process(ctx context.Context, link *transport.Link, dialer internet.Dialer) error {
+func (c *Client) Process(ctx context.Context, link *buf.Link, dialer internet.Dialer) error {
 	outbounds := session.OutboundsFromContext(ctx)
 	ob := outbounds[len(outbounds)-1]
 	if !ob.Target.IsValid() {
@@ -160,10 +158,4 @@ func (c *Client) Process(ctx context.Context, link *transport.Link, dialer inter
 	}
 
 	return nil
-}
-
-func init() {
-	common.Must(common.RegisterConfig((*ClientConfig)(nil), func(ctx context.Context, config interface{}) (interface{}, error) {
-		return NewClient(ctx, config.(*ClientConfig))
-	}))
 }

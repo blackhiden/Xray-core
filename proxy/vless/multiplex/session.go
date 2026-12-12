@@ -12,7 +12,6 @@ import (
 	"github.com/blackhiden/xray-core/common/net"
 	"github.com/blackhiden/xray-core/common/session"
 	"github.com/blackhiden/xray-core/common/xudp"
-	"github.com/blackhiden/xray-core/transport"
 )
 
 // Session has one physical owner. Parent guards phase and registry identity;
@@ -42,7 +41,7 @@ const (
 )
 
 // NewSession prepares initiating metadata before any physical admission lock.
-func NewSession(ctx context.Context, link *transport.Link) *Session {
+func NewSession(ctx context.Context, link *buf.Link) *Session {
 	outbounds := session.OutboundsFromContext(ctx)
 	target := outbounds[len(outbounds)-1].Target
 	s := &Session{

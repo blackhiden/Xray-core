@@ -20,6 +20,7 @@ import (
 
 	"github.com/apernet/quic-go"
 	"github.com/apernet/quic-go/http3"
+	goreality "github.com/xtls/reality"
 	"github.com/blackhiden/xray-core/common"
 	"github.com/blackhiden/xray-core/common/buf"
 	"github.com/blackhiden/xray-core/common/errors"
@@ -33,7 +34,6 @@ import (
 	"github.com/blackhiden/xray-core/transport/internet/reality"
 	"github.com/blackhiden/xray-core/transport/internet/stat"
 	"github.com/blackhiden/xray-core/transport/internet/tls"
-	goreality "github.com/xtls/reality"
 )
 
 type requestHandler struct {
@@ -620,10 +620,6 @@ func getTLSConfig(streamSettings *internet.MemoryStreamConfig) *gotls.Config {
 		return &gotls.Config{}
 	}
 	return config.GetTLSConfig()
-}
-
-func init() {
-	common.Must(internet.RegisterTransportListener(protocolName, ListenXH))
 }
 
 type QListener struct {

@@ -10,10 +10,10 @@ import (
 	"sync"
 	"time"
 
+	"github.com/gorilla/websocket"
 	"github.com/blackhiden/xray-core/common/errors"
 	"github.com/blackhiden/xray-core/common/platform"
 	"github.com/blackhiden/xray-core/common/uuid"
-	"github.com/gorilla/websocket"
 )
 
 //go:embed dialer.html

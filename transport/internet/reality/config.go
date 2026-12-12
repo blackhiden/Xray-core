@@ -9,9 +9,9 @@ import (
 	"os"
 	"time"
 
+	"github.com/xtls/reality"
 	"github.com/blackhiden/xray-core/common/errors"
 	"github.com/blackhiden/xray-core/transport/internet"
-	"github.com/xtls/reality"
 )
 
 func (c *Config) GetREALITYConfig() *reality.Config {

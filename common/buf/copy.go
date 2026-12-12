@@ -4,9 +4,9 @@ import (
 	"io"
 	"time"
 
+	"github.com/blackhiden/xray-core/app/stats"
 	"github.com/blackhiden/xray-core/common/errors"
 	"github.com/blackhiden/xray-core/common/signal"
-	"github.com/blackhiden/xray-core/features/stats"
 )
 
 type dataHandler func(MultiBuffer)

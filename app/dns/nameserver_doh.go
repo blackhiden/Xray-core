@@ -10,6 +10,9 @@ import (
 	"net/url"
 	"time"
 
+	utls "github.com/refraction-networking/utls"
+	dns_feature "github.com/blackhiden/xray-core/app/dns/types"
+	"github.com/blackhiden/xray-core/app/routing"
 	"github.com/blackhiden/xray-core/common"
 	"github.com/blackhiden/xray-core/common/crypto"
 	"github.com/blackhiden/xray-core/common/errors"
@@ -19,10 +22,7 @@ import (
 	"github.com/blackhiden/xray-core/common/protocol/dns"
 	"github.com/blackhiden/xray-core/common/session"
 	"github.com/blackhiden/xray-core/common/utils"
-	dns_feature "github.com/blackhiden/xray-core/features/dns"
-	"github.com/blackhiden/xray-core/features/routing"
 	"github.com/blackhiden/xray-core/transport/internet"
-	utls "github.com/refraction-networking/utls"
 	"golang.org/x/net/http2"
 )
 

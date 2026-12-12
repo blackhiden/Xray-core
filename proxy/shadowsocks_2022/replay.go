@@ -6,11 +6,11 @@ import (
 	"sync/atomic"
 	"time"
 
+	"github.com/blackhiden/xray-core/common/buf"
 	"github.com/blackhiden/xray-core/common/net"
 	"github.com/blackhiden/xray-core/common/protocol"
 	"github.com/blackhiden/xray-core/common/signal"
 	"github.com/blackhiden/xray-core/common/utils"
-	"github.com/blackhiden/xray-core/transport"
 )
 
 const (
@@ -92,7 +92,7 @@ type ServerUDPSession struct {
 	serverChaCha      cipher.AEAD
 
 	manager     *UDPSessionManager
-	link        atomic.Pointer[transport.Link]
+	link        atomic.Pointer[buf.Link]
 	timer       *signal.ActivityTimer
 	currentConn atomic.Value // stores stat.Connection
 }

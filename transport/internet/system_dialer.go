@@ -8,10 +8,10 @@ import (
 	"syscall"
 	"time"
 
+	"github.com/blackhiden/xray-core/app/dns/types"
+	"github.com/blackhiden/xray-core/app/outbound"
 	"github.com/blackhiden/xray-core/common/errors"
 	"github.com/blackhiden/xray-core/common/net"
-	"github.com/blackhiden/xray-core/features/dns"
-	"github.com/blackhiden/xray-core/features/outbound"
 )
 
 var (

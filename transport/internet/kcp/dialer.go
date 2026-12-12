@@ -5,7 +5,6 @@ import (
 	"io"
 	"sync/atomic"
 
-	"github.com/blackhiden/xray-core/common"
 	"github.com/blackhiden/xray-core/common/buf"
 	"github.com/blackhiden/xray-core/common/dice"
 	"github.com/blackhiden/xray-core/common/errors"
@@ -80,8 +79,4 @@ func DialKCP(ctx context.Context, dest net.Destination, streamSettings *internet
 	}
 
 	return iConn, nil
-}
-
-func init() {
-	common.Must(internet.RegisterTransportDialer(ProtocolName, DialKCP))
 }

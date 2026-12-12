@@ -9,13 +9,13 @@ import (
 	"time"
 
 	"github.com/apernet/quic-go"
+	dns_feature "github.com/blackhiden/xray-core/app/dns/types"
 	"github.com/blackhiden/xray-core/common/buf"
 	"github.com/blackhiden/xray-core/common/errors"
 	"github.com/blackhiden/xray-core/common/log"
 	"github.com/blackhiden/xray-core/common/net"
 	"github.com/blackhiden/xray-core/common/protocol/dns"
 	"github.com/blackhiden/xray-core/common/session"
-	dns_feature "github.com/blackhiden/xray-core/features/dns"
 	"github.com/blackhiden/xray-core/transport/internet/tls"
 	"golang.org/x/net/http2"
 )

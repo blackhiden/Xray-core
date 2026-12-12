@@ -7,8 +7,8 @@ import (
 	"sync/atomic"
 	"syscall"
 
+	"github.com/blackhiden/xray-core/app/stats"
 	"github.com/blackhiden/xray-core/common/platform"
-	"github.com/blackhiden/xray-core/features/stats"
 )
 
 type allocStrategy struct {

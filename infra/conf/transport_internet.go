@@ -5,11 +5,11 @@ import (
 	"slices"
 	"strings"
 
+	utls "github.com/refraction-networking/utls"
 	"github.com/blackhiden/xray-core/common/errors"
 	"github.com/blackhiden/xray-core/common/serial"
 	"github.com/blackhiden/xray-core/transport/internet"
 	"github.com/blackhiden/xray-core/transport/internet/tls"
-	utls "github.com/refraction-networking/utls"
 )
 
 type TransportProtocol string

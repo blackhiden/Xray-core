@@ -3,7 +3,7 @@ package stat
 import (
 	"net"
 
-	"github.com/blackhiden/xray-core/features/stats"
+	"github.com/blackhiden/xray-core/app/stats"
 )
 
 type Connection interface {

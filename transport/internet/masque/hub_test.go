@@ -9,9 +9,9 @@ import (
 	"testing"
 	"time"
 
+	"github.com/stretchr/testify/require"
 	"github.com/blackhiden/xray-core/transport/internet/stat"
 	"github.com/blackhiden/xray-core/transport/internet/tls"
-	"github.com/stretchr/testify/require"
 )
 
 func TestServerVersions(t *testing.T) {

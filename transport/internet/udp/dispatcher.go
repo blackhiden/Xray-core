@@ -8,6 +8,7 @@ import (
 	"sync/atomic"
 	"time"
 
+	"github.com/blackhiden/xray-core/app/routing"
 	"github.com/blackhiden/xray-core/common"
 	"github.com/blackhiden/xray-core/common/buf"
 	"github.com/blackhiden/xray-core/common/errors"
@@ -15,14 +16,12 @@ import (
 	"github.com/blackhiden/xray-core/common/protocol/udp"
 	"github.com/blackhiden/xray-core/common/signal"
 	"github.com/blackhiden/xray-core/common/signal/done"
-	"github.com/blackhiden/xray-core/features/routing"
-	"github.com/blackhiden/xray-core/transport"
 )
 
 type ResponseCallback func(ctx context.Context, packet *udp.Packet)
 
 type connEntry struct {
-	link   *transport.Link
+	link   *buf.Link
 	timer  *signal.ActivityTimer
 	cancel context.CancelFunc
 	closed atomic.Bool

@@ -14,9 +14,9 @@ import (
 
 	"golang.org/x/sys/unix"
 
+	"github.com/vishvananda/netlink"
 	"github.com/blackhiden/xray-core/common/errors"
 	xnet "github.com/blackhiden/xray-core/common/net"
-	"github.com/vishvananda/netlink"
 	"golang.zx2c4.com/wireguard/tun"
 )
 

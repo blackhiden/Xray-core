@@ -8,8 +8,8 @@ import (
 	"syscall"
 	"time"
 
+	"github.com/blackhiden/xray-core/app/stats"
 	"github.com/blackhiden/xray-core/common/errors"
-	"github.com/blackhiden/xray-core/features/stats"
 	"github.com/blackhiden/xray-core/transport/internet/stat"
 )
 

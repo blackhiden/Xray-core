@@ -5,12 +5,12 @@ import (
 	"sync"
 
 	"github.com/blackhiden/xray-core/common"
+	"github.com/blackhiden/xray-core/common/buf"
 	"github.com/blackhiden/xray-core/common/errors"
 	"github.com/blackhiden/xray-core/common/net"
 	"github.com/blackhiden/xray-core/common/net/cnc"
 	"github.com/blackhiden/xray-core/common/serial"
 	"github.com/blackhiden/xray-core/common/signal/done"
-	"github.com/blackhiden/xray-core/transport"
 )
 
 // OutboundListener is a net.Listener for listening gRPC connections.
@@ -71,7 +71,7 @@ type Outbound struct {
 }
 
 // Dispatch implements outbound.Handler.
-func (co *Outbound) Dispatch(ctx context.Context, link *transport.Link) {
+func (co *Outbound) Dispatch(ctx context.Context, link *buf.Link) {
 	co.access.RLock()
 
 	if co.closed {

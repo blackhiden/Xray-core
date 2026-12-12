@@ -7,11 +7,11 @@ import (
 	"sync"
 	"time"
 
+	dns_feature "github.com/blackhiden/xray-core/app/dns/types"
 	"github.com/blackhiden/xray-core/common"
 	"github.com/blackhiden/xray-core/common/errors"
 	"github.com/blackhiden/xray-core/common/signal/pubsub"
 	"github.com/blackhiden/xray-core/common/task"
-	dns_feature "github.com/blackhiden/xray-core/features/dns"
 
 	"golang.org/x/net/dns/dnsmessage"
 	"golang.org/x/sync/singleflight"

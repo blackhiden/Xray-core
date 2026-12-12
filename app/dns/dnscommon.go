@@ -7,14 +7,12 @@ import (
 	"strings"
 	"time"
 
+	dns_feature "github.com/blackhiden/xray-core/app/dns/types"
 	"github.com/blackhiden/xray-core/common"
 	"github.com/blackhiden/xray-core/common/errors"
 	"github.com/blackhiden/xray-core/common/log"
 	"github.com/blackhiden/xray-core/common/net"
 	"github.com/blackhiden/xray-core/common/session"
-	"github.com/blackhiden/xray-core/core"
-	dns_feature "github.com/blackhiden/xray-core/features/dns"
-
 	"golang.org/x/net/dns/dnsmessage"
 )
 
@@ -258,7 +256,7 @@ L:
 
 // toDnsContext create a new background context with parent inbound, session and dns log
 func toDnsContext(ctx context.Context, addr string) context.Context {
-	dnsCtx := core.ToBackgroundDetachedContext(ctx)
+	dnsCtx := session.DetachedContext(ctx)
 	if inbound := session.InboundFromContext(ctx); inbound != nil {
 		dnsCtx = session.ContextWithInbound(dnsCtx, inbound)
 	}

@@ -3,9 +3,9 @@ package log_test
 import (
 	"testing"
 
+	"github.com/google/go-cmp/cmp"
 	"github.com/blackhiden/xray-core/common/log"
 	"github.com/blackhiden/xray-core/common/net"
-	"github.com/google/go-cmp/cmp"
 )
 
 type testLogger struct {

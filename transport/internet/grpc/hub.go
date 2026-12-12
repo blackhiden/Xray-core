@@ -4,14 +4,13 @@ import (
 	"context"
 	"time"
 
-	"github.com/blackhiden/xray-core/common"
+	goreality "github.com/xtls/reality"
 	"github.com/blackhiden/xray-core/common/errors"
 	"github.com/blackhiden/xray-core/common/net"
 	"github.com/blackhiden/xray-core/transport/internet"
 	"github.com/blackhiden/xray-core/transport/internet/grpc/encoding"
 	"github.com/blackhiden/xray-core/transport/internet/reality"
 	"github.com/blackhiden/xray-core/transport/internet/tls"
-	goreality "github.com/xtls/reality"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials"
 	"google.golang.org/grpc/keepalive"
@@ -132,8 +131,4 @@ func Listen(ctx context.Context, address net.Address, port net.Port, settings *i
 	}()
 
 	return listener, nil
-}
-
-func init() {
-	common.Must(internet.RegisterTransportListener(protocolName, Listen))
 }

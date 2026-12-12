@@ -8,6 +8,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/google/go-cmp/cmp"
 	"github.com/blackhiden/xray-core/app/dispatcher"
 	"github.com/blackhiden/xray-core/app/proxyman"
 	"github.com/blackhiden/xray-core/common"
@@ -17,7 +18,6 @@ import (
 	"github.com/blackhiden/xray-core/proxy/freedom"
 	"github.com/blackhiden/xray-core/testing/servers/tcp"
 	"github.com/blackhiden/xray-core/testing/servers/udp"
-	"github.com/google/go-cmp/cmp"
 	"google.golang.org/protobuf/proto"
 )
 

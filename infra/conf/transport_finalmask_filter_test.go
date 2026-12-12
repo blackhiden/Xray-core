@@ -8,6 +8,7 @@ import (
 	"testing"
 
 	"github.com/blackhiden/xray-core/common/geodata"
+	_ "github.com/blackhiden/xray-core/core" // Install the default transport table for the runtime check.
 	. "github.com/blackhiden/xray-core/infra/conf"
 	"github.com/blackhiden/xray-core/transport/internet"
 	"github.com/blackhiden/xray-core/transport/internet/finalmask/filter"

@@ -4,22 +4,21 @@ import (
 	"testing"
 	"time"
 
+	"github.com/google/go-cmp/cmp"
+	"github.com/miekg/dns"
 	"github.com/blackhiden/xray-core/app/dispatcher"
 	. "github.com/blackhiden/xray-core/app/dns"
+	feature_dns "github.com/blackhiden/xray-core/app/dns/types"
 	"github.com/blackhiden/xray-core/app/policy"
 	"github.com/blackhiden/xray-core/app/proxyman"
-	_ "github.com/blackhiden/xray-core/app/proxyman/outbound"
 	"github.com/blackhiden/xray-core/common"
 	"github.com/blackhiden/xray-core/common/errors"
 	"github.com/blackhiden/xray-core/common/geodata"
 	"github.com/blackhiden/xray-core/common/net"
 	"github.com/blackhiden/xray-core/common/serial"
 	"github.com/blackhiden/xray-core/core"
-	feature_dns "github.com/blackhiden/xray-core/features/dns"
 	"github.com/blackhiden/xray-core/proxy/freedom"
 	"github.com/blackhiden/xray-core/testing/servers/udp"
-	"github.com/google/go-cmp/cmp"
-	"github.com/miekg/dns"
 )
 
 type staticHandler struct{}
@@ -157,7 +156,7 @@ func TestUDPServerSubnet(t *testing.T) {
 	v, err := core.New(config)
 	common.Must(err)
 
-	client := v.GetFeature(feature_dns.ClientType()).(feature_dns.Client)
+	client := v.DNS()
 
 	ips, _, err := client.LookupIP("google.com", feature_dns.IPOption{
 		IPv4Enable: true,
@@ -219,7 +218,7 @@ func TestUDPServer(t *testing.T) {
 	v, err := core.New(config)
 	common.Must(err)
 
-	client := v.GetFeature(feature_dns.ClientType()).(feature_dns.Client)
+	client := v.DNS()
 
 	{
 		ips, _, err := client.LookupIP("google.com", feature_dns.IPOption{
@@ -359,7 +358,7 @@ func TestPrioritizedDomain(t *testing.T) {
 	v, err := core.New(config)
 	common.Must(err)
 
-	client := v.GetFeature(feature_dns.ClientType()).(feature_dns.Client)
+	client := v.DNS()
 
 	startTime := time.Now()
 
@@ -430,7 +429,7 @@ func TestUDPServerIPv6(t *testing.T) {
 	v, err := core.New(config)
 	common.Must(err)
 
-	client := v.GetFeature(feature_dns.ClientType()).(feature_dns.Client)
+	client := v.DNS()
 	{
 		ips, _, err := client.LookupIP("ipv6.google.com", feature_dns.IPOption{
 			IPv4Enable: false,
@@ -499,7 +498,7 @@ func TestStaticHostDomain(t *testing.T) {
 	v, err := core.New(config)
 	common.Must(err)
 
-	client := v.GetFeature(feature_dns.ClientType()).(feature_dns.Client)
+	client := v.DNS()
 
 	{
 		ips, _, err := client.LookupIP("example.com", feature_dns.IPOption{
@@ -586,7 +585,7 @@ func TestIPMatch(t *testing.T) {
 	v, err := core.New(config)
 	common.Must(err)
 
-	client := v.GetFeature(feature_dns.ClientType()).(feature_dns.Client)
+	client := v.DNS()
 
 	startTime := time.Now()
 
@@ -705,7 +704,7 @@ func TestLocalDomain(t *testing.T) {
 	v, err := core.New(config)
 	common.Must(err)
 
-	client := v.GetFeature(feature_dns.ClientType()).(feature_dns.Client)
+	client := v.DNS()
 
 	startTime := time.Now()
 
@@ -962,7 +961,7 @@ func TestMultiMatchPrioritizedDomain(t *testing.T) {
 	v, err := core.New(config)
 	common.Must(err)
 
-	client := v.GetFeature(feature_dns.ClientType()).(feature_dns.Client)
+	client := v.DNS()
 
 	startTime := time.Now()
 

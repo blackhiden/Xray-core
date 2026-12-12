@@ -4,6 +4,8 @@ import (
 	"testing"
 
 	"github.com/blackhiden/xray-core/app/dispatcher"
+	appdns "github.com/blackhiden/xray-core/app/dns"
+	"github.com/blackhiden/xray-core/app/dns/localdns"
 	"github.com/blackhiden/xray-core/app/proxyman"
 	"github.com/blackhiden/xray-core/common"
 	"github.com/blackhiden/xray-core/common/net"
@@ -11,9 +13,6 @@ import (
 	"github.com/blackhiden/xray-core/common/serial"
 	"github.com/blackhiden/xray-core/common/uuid"
 	. "github.com/blackhiden/xray-core/core"
-	"github.com/blackhiden/xray-core/features/dns"
-	"github.com/blackhiden/xray-core/features/dns/localdns"
-	_ "github.com/blackhiden/xray-core/main/distro/all"
 	"github.com/blackhiden/xray-core/proxy/dokodemo"
 	"github.com/blackhiden/xray-core/proxy/vmess"
 	"github.com/blackhiden/xray-core/proxy/vmess/outbound"
@@ -21,18 +20,30 @@ import (
 	"google.golang.org/protobuf/proto"
 )
 
-func TestXrayDependency(t *testing.T) {
-	instance := new(Instance)
+func TestXrayDefaultDNS(t *testing.T) {
+	instance, err := New(&Config{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = instance.Close() })
+	if _, ok := instance.DNS().(*localdns.Client); !ok {
+		t.Fatalf("default DNS client = %T", instance.DNS())
+	}
+}
 
-	wait := make(chan bool, 1)
-	instance.RequireFeatures(func(d dns.Client) {
-		if d == nil {
-			t.Error("expected dns client fulfilled, but actually nil")
-		}
-		wait <- true
-	}, false)
-	instance.AddFeature(localdns.New())
-	<-wait
+func TestXrayEmptyDNSWithoutDispatcher(t *testing.T) {
+	instance, err := New(&Config{
+		App: []*serial.TypedMessage{
+			serial.ToTypedMessage(&appdns.Config{}),
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = instance.Close() })
+	if _, ok := instance.DNS().(*appdns.DNS); !ok {
+		t.Fatalf("configured DNS client = %T", instance.DNS())
+	}
 }
 
 func TestXrayClose(t *testing.T) {

@@ -4,24 +4,15 @@ import (
 	"context"
 	"strings"
 
+	"github.com/blackhiden/xray-core/app/dns/types"
 	"github.com/blackhiden/xray-core/common"
 	"github.com/blackhiden/xray-core/common/errors"
 	"github.com/blackhiden/xray-core/common/net"
 	"github.com/blackhiden/xray-core/common/session"
-	"github.com/blackhiden/xray-core/core"
-	"github.com/blackhiden/xray-core/features/dns"
 )
 
 // newFakeDNSSniffer Creates a Fake DNS metadata sniffer
-func newFakeDNSSniffer(ctx context.Context) (protocolSnifferWithMetadata, error) {
-	var fakeDNSEngine dns.FakeDNSEngine
-	{
-		fakeDNSEngineFeat := core.MustFromContext(ctx).GetFeature((*dns.FakeDNSEngine)(nil))
-		if fakeDNSEngineFeat != nil {
-			fakeDNSEngine = fakeDNSEngineFeat.(dns.FakeDNSEngine)
-		}
-	}
-
+func newFakeDNSSniffer(fakeDNSEngine dns.FakeDNSEngine) (protocolSnifferWithMetadata, error) {
 	if fakeDNSEngine == nil {
 		errNotInit := errors.New("FakeDNSEngine is not initialized, but such a sniffer is used")
 		return protocolSnifferWithMetadata{}, errNotInit

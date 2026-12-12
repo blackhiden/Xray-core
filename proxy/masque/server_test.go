@@ -11,13 +11,12 @@ import (
 	"testing"
 	"time"
 
+	"github.com/stretchr/testify/require"
+	"github.com/blackhiden/xray-core/app/routing"
 	"github.com/blackhiden/xray-core/common"
 	"github.com/blackhiden/xray-core/common/buf"
 	"github.com/blackhiden/xray-core/common/net"
 	"github.com/blackhiden/xray-core/common/protocol"
-	"github.com/blackhiden/xray-core/features/routing"
-	"github.com/blackhiden/xray-core/transport"
-	"github.com/stretchr/testify/require"
 	"golang.zx2c4.com/wireguard/tun"
 )
 
@@ -360,7 +359,7 @@ type closingDispatcher struct {
 	closed int32
 }
 
-func (d *closingDispatcher) DispatchLink(_ context.Context, _ net.Destination, link *transport.Link) error {
+func (d *closingDispatcher) DispatchLink(_ context.Context, _ net.Destination, link *buf.Link) error {
 	common.Close(link.Writer)
 	d.closed = d.conn.closed.Load()
 	return nil

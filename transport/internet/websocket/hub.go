@@ -11,13 +11,12 @@ import (
 	"sync"
 	"time"
 
-	"github.com/blackhiden/xray-core/common"
+	"github.com/gorilla/websocket"
 	"github.com/blackhiden/xray-core/common/errors"
 	"github.com/blackhiden/xray-core/common/net"
 	http_proto "github.com/blackhiden/xray-core/common/protocol/http"
 	"github.com/blackhiden/xray-core/transport/internet"
 	v2tls "github.com/blackhiden/xray-core/transport/internet/tls"
-	"github.com/gorilla/websocket"
 )
 
 type requestHandler struct {
@@ -153,8 +152,4 @@ func (ln *Listener) Addr() net.Addr {
 // Close implements net.Listener.Close().
 func (ln *Listener) Close() error {
 	return ln.listener.Close()
-}
-
-func init() {
-	common.Must(internet.RegisterTransportListener(protocolName, ListenWS))
 }

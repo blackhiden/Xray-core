@@ -3,12 +3,12 @@ package dns
 import (
 	"time"
 
+	"github.com/blackhiden/xray-core/app/dns/types"
 	"github.com/blackhiden/xray-core/common/errors"
 	"github.com/blackhiden/xray-core/common/geodata"
 	"github.com/blackhiden/xray-core/common/log"
 	xlua "github.com/blackhiden/xray-core/common/lua"
 	"github.com/blackhiden/xray-core/common/net"
-	"github.com/blackhiden/xray-core/features/dns"
 	lua "github.com/yuin/gopher-lua"
 )
 

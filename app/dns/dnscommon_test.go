@@ -6,11 +6,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/blackhiden/xray-core/common"
-	"github.com/blackhiden/xray-core/common/net"
-	dns_feature "github.com/blackhiden/xray-core/features/dns"
 	"github.com/google/go-cmp/cmp"
 	"github.com/miekg/dns"
+	dns_feature "github.com/blackhiden/xray-core/app/dns/types"
+	"github.com/blackhiden/xray-core/common"
+	"github.com/blackhiden/xray-core/common/net"
 	"golang.org/x/net/dns/dnsmessage"
 )
 

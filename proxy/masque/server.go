@@ -10,9 +10,7 @@ import (
 	"slices"
 	"sync"
 
-	"golang.zx2c4.com/wireguard/tun"
-
-	"github.com/blackhiden/xray-core/common"
+	"github.com/blackhiden/xray-core/app/routing"
 	"github.com/blackhiden/xray-core/common/buf"
 	c "github.com/blackhiden/xray-core/common/ctx"
 	"github.com/blackhiden/xray-core/common/errors"
@@ -20,16 +18,15 @@ import (
 	"github.com/blackhiden/xray-core/common/net"
 	"github.com/blackhiden/xray-core/common/protocol"
 	"github.com/blackhiden/xray-core/common/session"
-	"github.com/blackhiden/xray-core/core"
-	"github.com/blackhiden/xray-core/features/routing"
+	"github.com/blackhiden/xray-core/proxy"
 	xtun "github.com/blackhiden/xray-core/proxy/tun"
 	"github.com/blackhiden/xray-core/proxy/wireguard"
-	"github.com/blackhiden/xray-core/transport"
 	"github.com/blackhiden/xray-core/transport/internet"
 	"github.com/blackhiden/xray-core/transport/internet/masque"
 	"github.com/blackhiden/xray-core/transport/internet/masque/connectip"
 	"github.com/blackhiden/xray-core/transport/internet/stat"
 	"github.com/blackhiden/xray-core/transport/internet/tls"
+	"golang.zx2c4.com/wireguard/tun"
 )
 
 const (
@@ -121,7 +118,7 @@ func (t *serverTunnel) close() {
 }
 
 func NewServer(ctx context.Context, config *ServerConfig) (*Server, error) {
-	v := core.MustFromContext(ctx)
+	deps := proxy.DependenciesFromContext(ctx)
 
 	streamSettings := session.StreamSettingsFromContext(ctx).(*internet.MemoryStreamConfig)
 	if _, ok := streamSettings.ProtocolSettings.(*masque.Config); !ok {
@@ -169,8 +166,8 @@ func NewServer(ctx context.Context, config *ServerConfig) (*Server, error) {
 	}
 	s := &Server{
 		validator:  users,
-		dispatcher: v.GetFeature(routing.DispatcherType()).(routing.Dispatcher),
-		ctx:        core.ToBackgroundDetachedContext(ctx),
+		dispatcher: deps.Dispatcher,
+		ctx:        session.DetachedContext(ctx),
 		mtu:        mtu,
 		pools:      pools,
 		local:      local,
@@ -538,17 +535,11 @@ func (s *Server) HandleConnection(conn net.Conn, dest net.Destination) {
 	if dest.Network == net.Network_TCP {
 		writer = &xtun.TCPWriter{Writer: writer}
 	}
-	link := &transport.Link{
+	link := &buf.Link{
 		Reader: &buf.TimeoutWrapperReader{Reader: buf.NewReader(conn)},
 		Writer: writer,
 	}
 	if err := s.dispatcher.DispatchLink(ctx, dest, link); err != nil {
 		errors.LogError(ctx, errors.New("connection closed").Base(err))
 	}
-}
-
-func init() {
-	common.Must(common.RegisterConfig((*ServerConfig)(nil), func(ctx context.Context, config interface{}) (interface{}, error) {
-		return NewServer(ctx, config.(*ServerConfig))
-	}))
 }

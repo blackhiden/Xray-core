@@ -7,6 +7,8 @@ import (
 	"sync"
 	"time"
 
+	"github.com/blackhiden/xray-core/app/policy"
+	"github.com/blackhiden/xray-core/app/routing"
 	"github.com/blackhiden/xray-core/common"
 	"github.com/blackhiden/xray-core/common/buf"
 	"github.com/blackhiden/xray-core/common/errors"
@@ -15,12 +17,8 @@ import (
 	"github.com/blackhiden/xray-core/common/protocol"
 	udp_proto "github.com/blackhiden/xray-core/common/protocol/udp"
 	"github.com/blackhiden/xray-core/common/session"
-	"github.com/blackhiden/xray-core/core"
-	"github.com/blackhiden/xray-core/features/policy"
-	"github.com/blackhiden/xray-core/features/routing"
 	"github.com/blackhiden/xray-core/proxy"
 	"github.com/blackhiden/xray-core/proxy/http"
-	"github.com/blackhiden/xray-core/transport"
 	"github.com/blackhiden/xray-core/transport/internet/stat"
 	"github.com/blackhiden/xray-core/transport/internet/udp"
 )
@@ -28,16 +26,16 @@ import (
 // Server is a SOCKS 5 proxy server
 type Server struct {
 	config        *ServerConfig
-	policyManager policy.Manager
+	policyManager *policy.Instance
 	httpServer    *http.Server
 }
 
 // NewServer creates a new Server object.
 func NewServer(ctx context.Context, config *ServerConfig) (*Server, error) {
-	v := core.MustFromContext(ctx)
+	deps := proxy.DependenciesFromContext(ctx)
 	s := &Server{
 		config:        config,
-		policyManager: v.GetFeature(policy.ManagerType()).(policy.Manager),
+		policyManager: deps.Policy,
 	}
 	httpConfig := &http.ServerConfig{
 		UserLevel: config.UserLevel,
@@ -154,7 +152,7 @@ func (s *Server) processTCP(ctx context.Context, conn stat.Connection, dispatche
 			inbound.CanSpliceCopy = 1
 		}
 		if err := dispatcher.DispatchLink(
-			ctx, dest, &transport.Link{
+			ctx, dest, &buf.Link{
 				Reader: reader,
 				Writer: buf.NewWriter(conn),
 			},
@@ -283,10 +281,4 @@ func (s *Server) handleUDPPayload(ctx context.Context, conn stat.Connection, dis
 			udpServer.Dispatch(currentPacketCtx, *dest, payload)
 		}
 	}
-}
-
-func init() {
-	common.Must(common.RegisterConfig((*ServerConfig)(nil), func(ctx context.Context, config interface{}) (interface{}, error) {
-		return NewServer(ctx, config.(*ServerConfig))
-	}))
 }

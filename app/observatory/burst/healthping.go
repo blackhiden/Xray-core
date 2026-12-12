@@ -8,9 +8,9 @@ import (
 	"sync/atomic"
 	"time"
 
+	"github.com/blackhiden/xray-core/app/routing"
 	"github.com/blackhiden/xray-core/common/dice"
 	"github.com/blackhiden/xray-core/common/errors"
-	"github.com/blackhiden/xray-core/features/routing"
 )
 
 // HealthPingSettings holds settings for health Checker

@@ -9,9 +9,9 @@ import (
 	"syscall"
 	"time"
 
+	"github.com/pires/go-proxyproto"
 	"github.com/blackhiden/xray-core/common/errors"
 	"github.com/blackhiden/xray-core/common/net"
-	"github.com/pires/go-proxyproto"
 )
 
 var effectiveListener = DefaultListener{}

@@ -4,27 +4,16 @@ import (
 	"context"
 
 	"github.com/blackhiden/xray-core/app/observatory"
-	"github.com/blackhiden/xray-core/common"
 	"github.com/blackhiden/xray-core/common/errors"
-	"github.com/blackhiden/xray-core/core"
-	"github.com/blackhiden/xray-core/features/extension"
 )
 
 type LeastPingStrategy struct {
 	ctx         context.Context
-	observatory extension.Observatory
+	observatory observatory.Observatory
 }
 
 func (l *LeastPingStrategy) GetPrincipleTarget(strings []string) []string {
 	return []string{l.PickOutbound(strings)}
-}
-
-func (l *LeastPingStrategy) InjectContext(ctx context.Context) {
-	l.ctx = ctx
-	common.Must(core.RequireFeatures(l.ctx, func(observatory extension.Observatory) error {
-		l.observatory = observatory
-		return nil
-	}))
 }
 
 func (l *LeastPingStrategy) PickOutbound(strings []string) string {

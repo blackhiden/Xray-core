@@ -5,12 +5,12 @@ import (
 	"net"
 	"time"
 
+	"github.com/gorilla/websocket"
 	"github.com/blackhiden/xray-core/common"
 	"github.com/blackhiden/xray-core/common/buf"
 	"github.com/blackhiden/xray-core/common/errors"
 	"github.com/blackhiden/xray-core/common/serial"
 	"github.com/blackhiden/xray-core/common/task"
-	"github.com/gorilla/websocket"
 )
 
 var _ buf.Writer = (*connection)(nil)

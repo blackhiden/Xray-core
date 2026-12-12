@@ -6,11 +6,11 @@ import (
 	"testing"
 	"time"
 
+	"github.com/google/go-cmp/cmp"
 	. "github.com/blackhiden/xray-core/app/dns"
+	dns_feature "github.com/blackhiden/xray-core/app/dns/types"
 	"github.com/blackhiden/xray-core/common"
 	"github.com/blackhiden/xray-core/common/net"
-	dns_feature "github.com/blackhiden/xray-core/features/dns"
-	"github.com/google/go-cmp/cmp"
 )
 
 func TestTCPLocalNameServer(t *testing.T) {

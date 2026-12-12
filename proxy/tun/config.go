@@ -5,8 +5,8 @@ import (
 	"net"
 	"sync"
 
-	"github.com/blackhiden/xray-core/common/errors"
 	"github.com/google/uuid"
+	"github.com/blackhiden/xray-core/common/errors"
 )
 
 type InterfaceUpdater struct {

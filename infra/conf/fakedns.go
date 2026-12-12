@@ -6,8 +6,8 @@ import (
 	"strings"
 
 	"github.com/blackhiden/xray-core/app/dns/fakedns"
+	"github.com/blackhiden/xray-core/app/dns/types"
 	"github.com/blackhiden/xray-core/common/errors"
-	"github.com/blackhiden/xray-core/features/dns"
 )
 
 type FakeDNSPoolElementConfig struct {

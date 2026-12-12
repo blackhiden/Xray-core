@@ -5,12 +5,12 @@ import (
 	"testing"
 	"time"
 
+	"github.com/google/go-cmp/cmp"
+	"github.com/miekg/dns"
 	"github.com/blackhiden/xray-core/app/dispatcher"
 	dnsapp "github.com/blackhiden/xray-core/app/dns"
 	"github.com/blackhiden/xray-core/app/policy"
 	"github.com/blackhiden/xray-core/app/proxyman"
-	_ "github.com/blackhiden/xray-core/app/proxyman/inbound"
-	_ "github.com/blackhiden/xray-core/app/proxyman/outbound"
 	"github.com/blackhiden/xray-core/common"
 	"github.com/blackhiden/xray-core/common/geodata"
 	"github.com/blackhiden/xray-core/common/net"
@@ -20,8 +20,6 @@ import (
 	"github.com/blackhiden/xray-core/proxy/dokodemo"
 	"github.com/blackhiden/xray-core/testing/servers/tcp"
 	"github.com/blackhiden/xray-core/testing/servers/udp"
-	"github.com/google/go-cmp/cmp"
-	"github.com/miekg/dns"
 )
 
 type staticHandler struct{}

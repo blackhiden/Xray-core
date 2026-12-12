@@ -8,6 +8,7 @@ import (
 	"testing"
 
 	"github.com/blackhiden/xray-core/common"
+	_ "github.com/blackhiden/xray-core/core" // Install the default transport table.
 	"github.com/blackhiden/xray-core/testing/servers/tcp"
 	"github.com/blackhiden/xray-core/transport/internet"
 	. "github.com/blackhiden/xray-core/transport/internet/tcp"

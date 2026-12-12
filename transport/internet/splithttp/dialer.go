@@ -22,6 +22,7 @@ import (
 	"github.com/blackhiden/xray-core/common/errors"
 	"github.com/blackhiden/xray-core/common/net"
 	"github.com/blackhiden/xray-core/common/net/cnc"
+	"github.com/blackhiden/xray-core/common/pipe"
 	"github.com/blackhiden/xray-core/common/signal/done"
 	"github.com/blackhiden/xray-core/transport/internet"
 	"github.com/blackhiden/xray-core/transport/internet/browser_dialer"
@@ -30,7 +31,6 @@ import (
 	"github.com/blackhiden/xray-core/transport/internet/reality"
 	"github.com/blackhiden/xray-core/transport/internet/stat"
 	"github.com/blackhiden/xray-core/transport/internet/tls"
-	"github.com/blackhiden/xray-core/transport/pipe"
 	"golang.org/x/net/http2"
 )
 
@@ -287,10 +287,6 @@ func createHTTPClient(dest net.Destination, streamSettings *internet.MemoryStrea
 	}
 
 	return client
-}
-
-func init() {
-	common.Must(internet.RegisterTransportDialer(protocolName, Dial))
 }
 
 func Dial(ctx context.Context, dest net.Destination, streamSettings *internet.MemoryStreamConfig) (stat.Connection, error) {

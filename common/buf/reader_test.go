@@ -8,7 +8,7 @@ import (
 
 	"github.com/blackhiden/xray-core/common"
 	. "github.com/blackhiden/xray-core/common/buf"
-	"github.com/blackhiden/xray-core/transport/pipe"
+	"github.com/blackhiden/xray-core/common/pipe"
 )
 
 func TestBytesReaderWriteTo(t *testing.T) {

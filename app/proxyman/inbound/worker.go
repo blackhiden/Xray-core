@@ -6,17 +6,18 @@ import (
 	"sync/atomic"
 	"time"
 
+	"github.com/blackhiden/xray-core/app/routing"
+	"github.com/blackhiden/xray-core/app/stats"
 	"github.com/blackhiden/xray-core/common"
 	"github.com/blackhiden/xray-core/common/buf"
 	c "github.com/blackhiden/xray-core/common/ctx"
 	"github.com/blackhiden/xray-core/common/errors"
 	"github.com/blackhiden/xray-core/common/net"
+	"github.com/blackhiden/xray-core/common/pipe"
 	"github.com/blackhiden/xray-core/common/serial"
 	"github.com/blackhiden/xray-core/common/session"
 	"github.com/blackhiden/xray-core/common/signal/done"
 	"github.com/blackhiden/xray-core/common/task"
-	"github.com/blackhiden/xray-core/features/routing"
-	"github.com/blackhiden/xray-core/features/stats"
 	"github.com/blackhiden/xray-core/proxy"
 	hysteria_proxy "github.com/blackhiden/xray-core/proxy/hysteria"
 	"github.com/blackhiden/xray-core/transport/internet"
@@ -24,7 +25,6 @@ import (
 	"github.com/blackhiden/xray-core/transport/internet/stat"
 	"github.com/blackhiden/xray-core/transport/internet/tcp"
 	"github.com/blackhiden/xray-core/transport/internet/udp"
-	"github.com/blackhiden/xray-core/transport/pipe"
 )
 
 type worker interface {

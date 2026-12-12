@@ -1,6 +1,7 @@
 package kcp_test
 
 import (
+	"bytes"
 	"context"
 	"crypto/rand"
 	"io"
@@ -13,7 +14,6 @@ import (
 	"github.com/blackhiden/xray-core/transport/internet"
 	. "github.com/blackhiden/xray-core/transport/internet/kcp"
 	"github.com/blackhiden/xray-core/transport/internet/stat"
-	"github.com/google/go-cmp/cmp"
 	"golang.org/x/sync/errgroup"
 )
 
@@ -79,8 +79,8 @@ func TestDialAndListen(t *testing.T) {
 			for idx, b := range clientSend {
 				clientExpected[idx] = b ^ 'c'
 			}
-			if r := cmp.Diff(clientReceived, clientExpected); r != "" {
-				return errors.New(r)
+			if !bytes.Equal(clientReceived, clientExpected) {
+				return errors.New("KCP echo differs from the expected payload")
 			}
 			return nil
 		})

@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	. "github.com/blackhiden/xray-core/common/errors"
 	"github.com/google/go-cmp/cmp"
+	. "github.com/blackhiden/xray-core/common/errors"
 )
 
 func TestError(t *testing.T) {

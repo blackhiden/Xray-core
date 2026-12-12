@@ -6,7 +6,7 @@ import (
 	"io"
 	"syscall"
 
-	"github.com/blackhiden/xray-core/features/stats"
+	"github.com/blackhiden/xray-core/app/stats"
 )
 
 func useReadV() bool {

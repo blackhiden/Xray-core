@@ -7,8 +7,8 @@ package mocks
 import (
 	reflect "reflect"
 
-	log "github.com/blackhiden/xray-core/common/log"
 	gomock "github.com/golang/mock/gomock"
+	log "github.com/blackhiden/xray-core/common/log"
 )
 
 // LogHandler is a mock of Handler interface

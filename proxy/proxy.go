@@ -2,7 +2,7 @@
 //
 // To implement an inbound or outbound proxy, one needs to do the following:
 // 1. Implement the interface(s) below.
-// 2. Register a config creator through common.RegisterConfig.
+// 2. Add a creator to the appropriate proxy creator map in core.
 package proxy
 
 import (
@@ -15,23 +15,21 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/blackhiden/xray-core/app/dispatcher"
+	"github.com/pires/go-proxyproto"
+	"github.com/blackhiden/xray-core/app/routing"
+	"github.com/blackhiden/xray-core/app/stats"
 	"github.com/blackhiden/xray-core/common/buf"
 	"github.com/blackhiden/xray-core/common/errors"
 	"github.com/blackhiden/xray-core/common/net"
 	"github.com/blackhiden/xray-core/common/protocol"
 	"github.com/blackhiden/xray-core/common/session"
 	"github.com/blackhiden/xray-core/common/signal"
-	"github.com/blackhiden/xray-core/features/routing"
-	"github.com/blackhiden/xray-core/features/stats"
 	"github.com/blackhiden/xray-core/proxy/vless/encryption"
-	"github.com/blackhiden/xray-core/transport"
 	"github.com/blackhiden/xray-core/transport/internet"
 	"github.com/blackhiden/xray-core/transport/internet/finalmask"
 	"github.com/blackhiden/xray-core/transport/internet/reality"
 	"github.com/blackhiden/xray-core/transport/internet/stat"
 	"github.com/blackhiden/xray-core/transport/internet/tls"
-	"github.com/pires/go-proxyproto"
 )
 
 var (
@@ -70,7 +68,7 @@ type Inbound interface {
 // An Outbound process outbound connections.
 type Outbound interface {
 	// Process processes the given connection. The given dialer may be used to dial a system outbound connection.
-	Process(context.Context, *transport.Link, internet.Dialer) error
+	Process(context.Context, *buf.Link, internet.Dialer) error
 }
 
 // UserManager is the interface for Inbounds and Outbounds that can manage their users.
@@ -89,10 +87,6 @@ type UserManager interface {
 
 	// Get users count.
 	GetUsersCount(context.Context) int64
-}
-
-type GetInbound interface {
-	GetInbound() Inbound
 }
 
 type GetOutbound interface {
@@ -732,7 +726,7 @@ func UnwrapRawConn(conn net.Conn) (net.Conn, stats.Counter, stats.Counter) {
 
 // CopyRawConnIfExist use the most efficient copy method.
 // - If caller don't want to turn on splice, do not pass in both reader conn and writer conn
-// - writer are from *transport.Link
+// - writer are from *buf.Link
 func CopyRawConnIfExist(ctx context.Context, readerConn net.Conn, writerConn net.Conn, writer buf.Writer, timer *signal.ActivityTimer, inTimer *signal.ActivityTimer) error {
 	readerConn, readCounter, _ := UnwrapRawConn(readerConn)
 	writerConn, _, writeCounter := UnwrapRawConn(writerConn)
@@ -769,7 +763,7 @@ func CopyRawConnIfExist(ctx context.Context, readerConn net.Conn, writerConn net
 		}
 		if splice {
 			errors.LogDebug(ctx, "CopyRawConn splice")
-			statWriter, _ := writer.(*dispatcher.SizeStatWriter)
+			statWriter, _ := writer.(*buf.SizeStatWriter)
 			//runtime.Gosched() // necessary
 			timer.SetTimeout(24 * time.Hour) // prevent leak, just in case
 			if inTimer != nil {

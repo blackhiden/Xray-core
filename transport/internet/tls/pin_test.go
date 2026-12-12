@@ -7,9 +7,9 @@ import (
 	"encoding/pem"
 	"testing"
 
+	"github.com/stretchr/testify/assert"
 	"github.com/blackhiden/xray-core/common"
 	"github.com/blackhiden/xray-core/common/protocol/tls/cert"
-	"github.com/stretchr/testify/assert"
 )
 
 func TestCalculateCertHash(t *testing.T) {

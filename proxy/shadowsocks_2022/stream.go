@@ -11,6 +11,7 @@ import (
 	"sync"
 	"time"
 
+	"github.com/blackhiden/xray-core/app/policy"
 	"github.com/blackhiden/xray-core/common"
 	"github.com/blackhiden/xray-core/common/antireplay"
 	"github.com/blackhiden/xray-core/common/buf"
@@ -19,8 +20,6 @@ import (
 	"github.com/blackhiden/xray-core/common/protocol"
 	"github.com/blackhiden/xray-core/common/signal"
 	"github.com/blackhiden/xray-core/common/task"
-	"github.com/blackhiden/xray-core/features/policy"
-	"github.com/blackhiden/xray-core/transport"
 )
 
 var addrParser = protocol.NewAddressParser(
@@ -627,7 +626,7 @@ func InitServerStream(conn net.Conn, method *CipherMethod, psk, saltSlice []byte
 	return reader, reqHeader, nil
 }
 
-func TransportTCP(ctx context.Context, sessionPolicy policy.Session, reader buf.Reader, writer buf.Writer, link *transport.Link) error {
+func TransportTCP(ctx context.Context, sessionPolicy policy.Session, reader buf.Reader, writer buf.Writer, link *buf.Link) error {
 	ctx, cancel := context.WithCancel(ctx)
 	timer := signal.CancelAfterInactivity(ctx, cancel, sessionPolicy.Timeouts.ConnectionIdle)
 	defer timer.SetTimeout(0)
