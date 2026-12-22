@@ -20,6 +20,7 @@ import (
 	"github.com/blackhiden/xray-core/proxy/dokodemo"
 	"github.com/blackhiden/xray-core/testing/servers/tcp"
 	"github.com/blackhiden/xray-core/testing/servers/udp"
+	_ "github.com/blackhiden/xray-core/transport/internet/raw"
 )
 
 type staticHandler struct{}

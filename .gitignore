@@ -68,3 +68,5 @@ ehthumbs.db
 *.tmp
 docs/flowrelease.md
 .clinerules
+merge-upstream.md
+

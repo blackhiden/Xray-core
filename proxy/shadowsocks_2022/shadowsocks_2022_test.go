@@ -14,20 +14,24 @@ import (
 
 	"github.com/google/go-cmp/cmp"
 	"github.com/blackhiden/xray-core/app/policy"
+	"github.com/blackhiden/xray-core/app/proxyman/inbound"
 	"github.com/blackhiden/xray-core/common"
 	"github.com/blackhiden/xray-core/common/buf"
 	"github.com/blackhiden/xray-core/common/net"
 	"github.com/blackhiden/xray-core/common/protocol"
 	"github.com/blackhiden/xray-core/common/serial"
 	"github.com/blackhiden/xray-core/common/session"
-	"github.com/blackhiden/xray-core/proxy"
+	"github.com/blackhiden/xray-core/core/runtime"
 	. "github.com/blackhiden/xray-core/proxy/shadowsocks_2022"
 )
 
-func newTestContext() context.Context {
-	ctx := proxy.ContextWithDependencies(context.Background(), proxy.Dependencies{Policy: new(policy.Instance)})
-	ctx = session.ContextWithInbound(ctx, &session.Inbound{})
-	return ctx
+func newTestContext(t *testing.T) context.Context {
+	t.Helper()
+	instance := runtime.NewInstance(context.Background())
+	instance.Policy = new(policy.Instance)
+	t.Cleanup(func() { _ = instance.Close() })
+	handler := &inbound.AlwaysOnInboundHandler{Ctx: instance.Ctx}
+	return session.ContextWithInbound(inbound.ContextWithHandler(instance.Ctx, handler), &session.Inbound{})
 }
 
 func generateRandomKey(size int) string {
@@ -314,7 +318,7 @@ func TestMultiUserManager(t *testing.T) {
 		},
 	}
 
-	inbound, err := NewMultiServer(newTestContext(), config)
+	inbound, err := NewMultiServer(newTestContext(t), config)
 	common.Must(err)
 
 	if inbound.GetUsersCount(context.Background()) != 1 {
