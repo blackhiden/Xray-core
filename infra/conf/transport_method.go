@@ -28,8 +28,8 @@ import (
 	"github.com/blackhiden/xray-core/transport/internet/hysteria"
 	"github.com/blackhiden/xray-core/transport/internet/kcp"
 	"github.com/blackhiden/xray-core/transport/internet/masque"
+	"github.com/blackhiden/xray-core/transport/internet/raw"
 	"github.com/blackhiden/xray-core/transport/internet/splithttp"
-	"github.com/blackhiden/xray-core/transport/internet/tcp"
 	"github.com/blackhiden/xray-core/transport/internet/websocket"
 	"github.com/blackhiden/xray-core/transport/internet/xdrive"
 	"golang.org/x/net/http/httpguts"
@@ -245,7 +245,7 @@ type TCPConfig struct {
 
 // Build implements Buildable.
 func (c *TCPConfig) Build() (proto.Message, error) {
-	config := new(tcp.Config)
+	config := new(raw.Config)
 	if len(c.HeaderConfig) > 0 {
 		headerConfig, _, err := tcpHeaderLoader.Load(c.HeaderConfig)
 		if err != nil {

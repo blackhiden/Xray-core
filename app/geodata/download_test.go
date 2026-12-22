@@ -12,6 +12,7 @@ import (
 
 	"github.com/blackhiden/xray-core/app/dispatcher"
 	commongeodata "github.com/blackhiden/xray-core/common/geodata"
+	"github.com/blackhiden/xray-core/common/http2"
 	xlua "github.com/blackhiden/xray-core/common/lua"
 	"github.com/blackhiden/xray-core/common/serial"
 	"github.com/yuin/gopher-lua/parse"
@@ -117,5 +118,11 @@ func TestProtobufConfigValidation(t *testing.T) {
 				t.Fatalf("New() error = %v; want %q", err, tc.wantError)
 			}
 		})
+	}
+}
+
+func TestNewClientChromium(t *testing.T) {
+	if tr, ok := newClient(nil, "").Transport.(*http2.Transport); !ok || tr.Browser != http2.Chromium {
+		t.Fatalf("geodata downloads with %T, want the h2 of Chromium", newClient(nil, "").Transport)
 	}
 }

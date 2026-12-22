@@ -15,7 +15,6 @@ import (
 	"github.com/blackhiden/xray-core/common/net"
 	"github.com/blackhiden/xray-core/common/serial"
 	"github.com/blackhiden/xray-core/core"
-	"github.com/blackhiden/xray-core/proxy"
 	proxydns "github.com/blackhiden/xray-core/proxy/dns"
 	"github.com/blackhiden/xray-core/proxy/freedom"
 	"github.com/blackhiden/xray-core/proxy/tun"
@@ -79,9 +78,7 @@ func newRouteTestContext(t *testing.T, withDNSApp bool, nameServers []*appdns.Na
 	}
 	t.Cleanup(func() { _ = instance.Close() })
 
-	return proxy.ContextWithDependencies(context.Background(), proxy.Dependencies{
-		DNS: instance.DNS(), Router: instance.Router(), Outbound: instance.OutboundManager(),
-	})
+	return instance.Ctx
 }
 
 func udpNameServer(ip []byte) []*appdns.NameServer {
