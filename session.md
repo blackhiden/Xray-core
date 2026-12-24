@@ -2,17 +2,17 @@
 
 ## Objective
 
-Synchronize `upstream/main` (`9729c7bb`) into `dev` while preserving `github.com/blackhiden/xray-core` module paths and local features, then cut the next Git Flow release.
+Synchronize `upstream/main` (`cb0b20ee`, Xray-core v26.12.22) into `dev` while preserving `github.com/blackhiden/xray-core` module paths and local features, then cut the next Git Flow release (`v26.12.23`).
 
 ## Progress
 
 - Read root documentation, `docs/merge-upstream.md`, `docs/flowrelease.md`, and the parent `docs/MERGE-PRESERVATION.md`.
-- Fetched `upstream/main` (`9729c7bb`, 27 commits ahead of the previous merge base `ea4ba94d`).
-- Merged `upstream/main` into `dev` as `7810ce85`.
-- Resolved 151 conflicts (129 content, 22 modify/delete) by taking the upstream tree, then re-applying the local module path and features.
-- Accepted upstream deletions for the removed `transport/internet/udp`, `transport/internet/tcp_hub.go`, `transport/internet/tcp/sockopt_*.go`, `transport/internet/happy_eyeballs.go`, `transport/internet/memory_settings.go`, `app/commander/dependencies.go`, `proxy/dependencies.go`, `transport/internet/finalmask/finalmask.go`, and the upstream-removed `transport/internet/finalmask/xmc/*_test.go` files.
-- Rewrote every internal `github.com/xtls/xray-core` reference to `github.com/blackhiden/xray-core` (144 `.go` files and 1 `.proto` file).
-- Fixed the `rawDesc` go_package length prefixes in `transport/internet/raw/config.pb.go` so the protobuf descriptors stay valid.
+- Fetched `upstream/main` (`cb0b20ee`, 3 commits ahead of the previous merge base `9729c7bb`).
+- Merged `upstream/main` into `dev` as `d755a3cd`.
+- Resolved the single conflict in `infra/conf/transport_finalmask.go` (import block) by keeping the `blackhiden` module paths and adding the new upstream `turn` import under `github.com/blackhiden/xray-core/transport/internet/finalmask/turn`.
+- Rewrote `github.com/xtls/xray-core` references to `github.com/blackhiden/xray-core` in the newly added upstream files: `proxy/vision_test.go`, `transport/internet/finalmask/turn/*.go`, and `transport/internet/finalmask/turn/config.proto`.
+- Fixed the `rawDesc` protobuf descriptor in `transport/internet/finalmask/turn/config.pb.go`: the `go_package` length prefix (`Z;` → `ZA`, 59 → 65 bytes) and the enclosing `FileOptions` length (`\x94\x01` → `\x9a\x01`, 148 → 154 bytes).
+- Ran `gofmt -w` on the newly added `turn` files.
 - Verified local features are intact:
   - `app/log/log.go`: `V2RAYA_LIVE_FLOW` stdout emitter (live flow).
   - `infra/conf/transport_finalmask.go` and `transport/internet/finalmask/xmc/`: XMC channels/protocol-version feature.
@@ -20,6 +20,7 @@ Synchronize `upstream/main` (`9729c7bb`) into `dev` while preserving `github.com
   - `go.mod`/`go.sum`: `lukechampine.com/blake3 v1.5.3`.
   - `testing/scenarios/common.go`: blackhiden module path in `GetSourcePath()`.
 - `go build ./...` passes. `go test ./...` passes except the pre-existing environmental geodata tests that require missing `resources/geoip.dat` / `resources/geosite.dat` (also fail on upstream).
+- Started Git Flow release `release/v26.12.23` from `dev` (latest tag `v26.12.22` + 1 day).
 
 ## Decisions
 
@@ -30,7 +31,7 @@ Synchronize `upstream/main` (`9729c7bb`) into `dev` while preserving `github.com
 
 ## Known Issues
 
-- Merge committed as `7810ce85` (parents `8346632b` and `9729c7bb`).
+- Merge committed as `d755a3cd` (parents `37edb6d7` and `cb0b20ee`).
 - Geodata-dependent tests (`app/dns`, `app/router`, `common/geodata`) fail without the downloaded `resources/*.dat` files; this is environmental and reproduces on upstream.
 - Upstream removed the `transport/internet/finalmask/xmc/*_test.go` files in `9e3b7b30`; the local `infra/conf/transport_finalmask_xmc_test.go` remains.
 

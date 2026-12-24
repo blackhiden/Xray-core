@@ -4,4 +4,4 @@ This repository does not maintain a hand-authored release changelog. Release tag
 
 ## Latest Known Release
 
-- `v26.11.14` — latest numeric release tag, tagged after the `release/v26.11.14` merge.
+- `v26.12.23` — latest numeric release tag, tagged after the `release/v26.12.23` merge.
