@@ -24,8 +24,6 @@ import (
 	"time"
 	"unsafe"
 
-	utls "github.com/refraction-networking/utls"
-	"github.com/xtls/reality"
 	"github.com/blackhiden/xray-core/common/crypto"
 	"github.com/blackhiden/xray-core/common/errors"
 	"github.com/blackhiden/xray-core/common/http2"
@@ -33,6 +31,8 @@ import (
 	"github.com/blackhiden/xray-core/common/utils"
 	"github.com/blackhiden/xray-core/common/version"
 	"github.com/blackhiden/xray-core/transport/internet/tls"
+	utls "github.com/refraction-networking/utls"
+	"github.com/xtls/reality"
 )
 
 type Conn struct {
@@ -201,9 +201,10 @@ func UClient(c net.Conn, config *Config, ctx context.Context, dest net.Destinati
 	if !uConn.Verified {
 		errors.LogError(ctx, "REALITY: received real certificate (potential MITM or redirection)")
 		go func() {
+			browser, userAgent := tls.GetBrowser(config.Fingerprint)
 			client := &http.Client{
 				Transport: &http2.Transport{
-					Browser: http2.Chromium,
+					Browser: browser,
 					DialTLSContext: func(ctx context.Context, network, addr string, cfg *gotls.Config) (net.Conn, error) {
 						if config.Show {
 							fmt.Printf("REALITY localAddr: %v\tDialTLSContext\n", localAddr)
@@ -242,6 +243,7 @@ func UClient(c net.Conn, config *Config, ctx context.Context, dest net.Destinati
 				if req == nil {
 					return
 				}
+				req.Header.Set("User-Agent", userAgent)
 				utils.TryDefaultHeadersWith(req.Header, "nav")
 				if first && config.Show {
 					fmt.Printf("REALITY localAddr: %v\treq.UserAgent(): %v\n", localAddr, req.UserAgent())
