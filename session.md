@@ -11,7 +11,14 @@ Synchronize `upstream/main` (`cfae0322`) into `dev` while preserving `github.com
 - `upstream/main` (`cfae0322`) was already an ancestor of `dev` via merge `1ae55876`; `git merge --no-edit upstream/main` reported "Already up to date" with no conflicts.
 - Verified repository health: `go run ./infra/vprotogen -mode check` and `go build ./...` pass; `go test ./infra/conf/... ./common/buf/... ./transport/internet/splithttp/...` pass.
 - Started Git Flow release `release/v26.12.25` from `dev` (latest numeric tag `v26.12.24` + 1 day).
-- Updated `CHANGELOG.md` for `v26.12.25` on the release branch.
+- Updated `CHANGELOG.md` and `session.md` for `v26.12.25`; committed as `0b11e46f` on `release/v26.12.25`.
+- Finished the release with `git flow release finish`:
+  - Merged into `main` as `ce81e613` (merge commit of `release/v26.12.25`).
+  - Created annotated tag `v26.12.25` (tag object `9c287bff`).
+  - Back-merged into `dev` as `bc1bbc7f` (`Merge tag 'v26.12.25' into dev`).
+  - Deleted the local `release/v26.12.25` branch.
+- `main` and `dev` are each 3 commits ahead of `origin/main` and `origin/dev`; nothing was pushed or force-pushed.
+- Post-release `dev` differs from `af4670ea` only in `CHANGELOG.md` and `session.md`; no code changes since `upstream/main` was merged.
 
 ## Decisions
 
