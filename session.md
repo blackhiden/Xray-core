@@ -17,7 +17,7 @@ Synchronize `upstream/main` (`cfae0322`) into `dev` while preserving `github.com
   - Created annotated tag `v26.12.25` (tag object `9c287bff`).
   - Back-merged into `dev` as `bc1bbc7f` (`Merge tag 'v26.12.25' into dev`).
   - Deleted the local `release/v26.12.25` branch.
-- `main` and `dev` are each 3 commits ahead of `origin/main` and `origin/dev`; nothing was pushed or force-pushed.
+- `main` is 3 commits ahead of `origin/main`; `dev` is ahead of `origin/dev` by the release merge/back-merge and documentation commits. Nothing was pushed or force-pushed.
 - Post-release `dev` differs from `af4670ea` only in `CHANGELOG.md` and `session.md`; no code changes since `upstream/main` was merged.
 
 ## Decisions
