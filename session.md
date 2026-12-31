@@ -2,27 +2,26 @@
 
 ## Objective
 
-Synchronize `upstream/main` (`cfae0322`) into `dev` while preserving `github.com/blackhiden/xray-core` module paths and local features, then finalize the next Git Flow release (`v26.12.25`).
+Synchronize `upstream/main` (`b1ed35bd`, Xray-core v26.12.31) into `dev` while preserving `github.com/blackhiden/xray-core` module paths and local features, then finalize the next Git Flow release (`v26.12.32`).
 
 ## Progress
 
 - Read root documentation, `docs/merge-upstream.md`, and `docs/flowrelease.md` (no `docs/MERGE-PRESERVATION.md` in this checkout).
-- Fetched `upstream`; `upstream/main` now points to `cfae0322` (matches `git ls-remote upstream refs/heads/main`).
-- `upstream/main` (`cfae0322`) was already an ancestor of `dev` via merge `1ae55876`; `git merge --no-edit upstream/main` reported "Already up to date" with no conflicts.
-- Verified repository health: `go run ./infra/vprotogen -mode check` and `go build ./...` pass; `go test ./infra/conf/... ./common/buf/... ./transport/internet/splithttp/...` pass.
-- Started Git Flow release `release/v26.12.25` from `dev` (latest numeric tag `v26.12.24` + 1 day).
-- Updated `CHANGELOG.md` and `session.md` for `v26.12.25`; committed as `0b11e46f` on `release/v26.12.25`.
-- Finished the release with `git flow release finish`:
-  - Merged into `main` as `ce81e613` (merge commit of `release/v26.12.25`).
-  - Created annotated tag `v26.12.25` (tag object `9c287bff`).
-  - Back-merged into `dev` as `bc1bbc7f` (`Merge tag 'v26.12.25' into dev`).
-  - Deleted the local `release/v26.12.25` branch.
-- `main` is 3 commits ahead of `origin/main`; `dev` is ahead of `origin/dev` by the release merge/back-merge and documentation commits. Nothing was pushed or force-pushed.
-- Post-release `dev` differs from `af4670ea` only in `CHANGELOG.md` and `session.md`; no code changes since `upstream/main` was merged.
+- Fetched `upstream`; `upstream/main` now points to `b1ed35bd` (matches `git ls-remote upstream refs/heads/main`).
+- Merged `upstream/main` into `dev` as `cdc89bd2` (`Merge remote-tracking branch 'upstream/main' into dev`).
+- Resolved 28 unmerged paths:
+  - 13 modify/delete conflicts removed (upstream intentionally deleted `finalmask/sudoku/*`, `grpc/encoding/*`, `masque/http2.go`; local diffs were only module-path rewrites).
+  - 15 content conflicts resolved to the blackhiden module path, incorporating upstream's new imports/APIs (`common/websocket`, `common/http2`, `tsudoku`, `xctx`, `httpguts`, etc.).
+  - Rewrote 15 upstream-added files (14 `.go` + `tsudoku/config.proto`) from `github.com/xtls/xray-core` to `github.com/blackhiden/xray-core`.
+  - Regenerated `transport/internet/finalmask/tsudoku/config.pb.go` with `go run ./infra/vprotogen`.
+- Verified: `go build ./...` passes; `go run ./infra/vprotogen -mode check` passes; tests pass for `infra/conf/...`, `common/buf/...`, `transport/internet/splithttp/...`, `transport/internet/grpc/...`, `transport/internet/websocket/...`, `transport/internet/masque/...`, `transport/internet/finalmask/...`, `transport/internet/xdrive/...`, `proxy/vless/encoding/...`, `common/http2/...`, `common/websocket/...`.
+- Started Git Flow release `release/v26.12.32` from `dev` (user chose `v26.12.32` = latest tag `v26.12.31` + 1 day).
+- Updated `CHANGELOG.md` and `session.md` for `v26.12.32`.
 
 ## Decisions
 
-- Release version `v26.12.25` includes the `v` prefix because `gitflow.prefix.versiontag` is empty.
+- Release version `v26.12.32` was confirmed by the user because the latest tag `v26.12.31` is an upstream tag while the latest local release tag is `v26.12.25`.
+- Release version includes the `v` prefix because `gitflow.prefix.versiontag` is empty.
 - The blackhiden module path is authoritative for merge conflicts and internal module imports.
 - Upstream changes are incorporated rather than reverted; local features are re-applied on top of the upstream tree.
 - External `github.com/xtls/reality` and `github.com/xtls/xray-rules-dat` references remain unchanged because they are third-party dependencies, not the xray-core module.
@@ -30,8 +29,8 @@ Synchronize `upstream/main` (`cfae0322`) into `dev` while preserving `github.com
 
 ## Known Issues
 
-- The previous local `upstream/main` ref (`530a9373`) was stale and not reachable from `dev`; the fetch force-updated it to `cfae0322`, which is the current upstream `main` tip and already merged into `dev`.
 - Geodata-dependent tests (`app/dns`, `app/router`, `common/geodata`) fail without the downloaded `resources/*.dat` files; this is environmental and reproduces on upstream.
-- Upstream refactored routing contexts: `app/routing/context.go`, `app/routing/router.go`, `app/router/dns_context.go`, and `app/router/session/context.go` were removed; `app/routing` still hosts `dispatcher.go` and `udp.go`.
-- Upstream removed the `transport/internet/finalmask/xmc/*_test.go` files in `9e3b7b30`; the local `infra/conf/transport_finalmask_xmc_test.go` remains.
+- Upstream replaced `finalmask/sudoku` with `finalmask/tsudoku`; the local `sudoku` package and its config were removed accordingly.
+- Upstream removed `transport/internet/grpc/encoding/*` and `transport/internet/masque/http2.go`; local code now uses upstream's `common/http2` and `common/websocket` implementations.
+
 
